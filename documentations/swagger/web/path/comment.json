@@ -1,0 +1,311 @@
+{
+  "/v0/comment/list": {
+    "get": {
+      "tags": [
+        "comment"
+      ],
+      "operationId": "commentsList",
+      "summary": "comment list",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "in": "query",
+          "description": "Type of comment",
+          "enum": [
+            "Task",
+            "Opportunity"
+          ],
+          "type": "string",
+          "required": true,
+          "default": "Task"
+        },
+        {
+          "name": "module",
+          "in": "query",
+          "description": "_id module for comment",
+          "type": "string",
+          "default": "636b2812956909000809be6c"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "636c89c91cc9544454b4ec02",
+                    "isDeleted": false,
+                    "replies": [
+                      {
+                        "_id": "636ca708646ca84a3897f3e8",
+                        "isDeleted": false,
+                        "replies": [],
+                        "message": "This is a comment Opportunity Child",
+                        "type": "Task",
+                        "module": "636b2812956909000809be6c",
+                        "parentId": "636c89c91cc9544454b4ec02",
+                        "createdBy": {
+                          "_id": "61a088918b370d2d44932cf1",
+                          "name": "Rendra"
+                        },
+                        "createdDate": "2022-11-10T07:23:52.489Z",
+                        "updatedDate": "2022-11-10T07:23:52.489Z",
+                        "__v": 0
+                      }
+                    ],
+                    "message": "This is a comment",
+                    "type": "Task",
+                    "module": "636b2812956909000809be6c",
+                    "createdBy": {
+                      "_id": "61a088918b370d2d44932cf1",
+                      "name": "Rendra"
+                    },
+                    "createdDate": "2022-11-10T05:19:05.435Z",
+                    "__v": 0,
+                    "updatedDate": "2022-11-10T07:23:52.577Z"
+                  },
+                  {
+                    "_id": "636c89b09b15ea43cfed6c2d",
+                    "isDeleted": false,
+                    "replies": [],
+                    "message": "This is a comment",
+                    "type": "Task",
+                    "module": "636b2812956909000809be6c",
+                    "createdBy": {
+                      "_id": "61a088918b370d2d44932cf1",
+                      "name": "Rendra"
+                    },
+                    "createdDate": "2022-11-10T05:18:40.805Z",
+                    "__v": 0
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/comment/create": {
+    "post": {
+      "tags": [
+        "comment"
+      ],
+      "summary": "create new comment",
+      "operationId": "createComment",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for create comment. Available type: [Lead, Account, Contact, Opportunity, Case, Task]",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "Task"
+              },
+              "module": {
+                "type": "string",
+                "example": "636b2812956909000809be6c"
+              },
+              "message": {
+                "type": "string",
+                "example": "This is a comment"
+              },
+              "parentId": {
+                "type": "string",
+                "example": "636c89c91cc9544454b4ec02",
+                "default": ""
+              },
+              "mentions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": "61a088918b370d2d44932cf1"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "isDeleted": false,
+                  "replies": [],
+                  "_id": "636ca708646ca84a3897f3e8",
+                  "message": "This is a comment Opportunity Child",
+                  "type": "Task",
+                  "module": "636b2812956909000809be6c",
+                  "parentId": "636c89c91cc9544454b4ec02",
+                  "createdBy": "61a088918b370d2d44932cf1",
+                  "createdDate": "2022-11-10T07:23:52.489Z",
+                  "updatedDate": "2022-11-10T07:23:52.489Z",
+                  "__v": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/comment/delete/{commentId}": {
+    "delete": {
+      "tags": [
+        "comment"
+      ],
+      "operationId": "deleteCommentById",
+      "summary": "delete comment by id",
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "commentId",
+          "in": "path",
+          "description": "comment id",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "636ca5c7f713d444274125f4"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/comment/update/bulk/read-by": {
+    "put": {
+      "tags": [
+        "comment"
+      ],
+      "summary": "Update Read By",
+      "operationId": "updateComment",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for update read by comment",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "commentIds": {
+                "type": "array",
+                "example": ["636b2812956909000809be6c", "636b2812956909000809be6c"]
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "isDeleted": false,
+                  "replies": [],
+                  "_id": "636ca708646ca84a3897f3e8",
+                  "message": "This is a comment Opportunity Child",
+                  "type": "Task",
+                  "module": "636b2812956909000809be6c",
+                  "parentId": "636c89c91cc9544454b4ec02",
+                  "createdBy": "61a088918b370d2d44932cf1",
+                  "createdDate": "2022-11-10T07:23:52.489Z",
+                  "updatedDate": "2022-11-10T07:23:52.489Z",
+                  "__v": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  }
+}

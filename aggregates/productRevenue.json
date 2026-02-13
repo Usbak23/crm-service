@@ -1,0 +1,153 @@
+[
+  {
+    "$lookup": {
+      "from": "opportunity_products",
+      "localField": "_id",
+      "foreignField": "product",
+      "as": "opportunity_product"
+    }
+  },
+  {
+    "$match": {
+      "opportunity_product": {
+        "$exists": true,
+        "$not": {
+          "$size": 0
+        }
+      }
+    }
+  },
+  {
+    "$unwind": {
+      "path": "$opportunity_product",
+      "preserveNullAndEmptyArrays": true
+    }
+  },
+  {
+    "$match": {
+      "opportunity_product.isDeleted": false
+    }
+  },
+  {
+    "$lookup": {
+      "from": "opportunities",
+      "localField": "opportunity_product.opportunity",
+      "foreignField": "_id",
+      "as": "opportunity"
+    }
+  },
+  {
+    "$unwind": {
+      "path": "$opportunity",
+      "preserveNullAndEmptyArrays": true
+    }
+  },
+  {
+    "$match": {
+      "opportunity.isDeleted": false,
+      "opportunity.closeStatus": "won"
+    }
+  },
+  {
+    "$lookup": {
+      "from": "accounts",
+      "localField": "opportunity.account",
+      "foreignField": "_id",
+      "as": "account"
+    }
+  },
+  {
+    "$unwind": {
+      "path": "$account",
+      "preserveNullAndEmptyArrays": true
+    }
+  },
+  {
+    "$project": {
+      "_id": "$opportunity._id",
+      "name": "$opportunity.name",
+      "product": {
+        "_id": "$_id",
+        "name": "$name"
+      },
+      "closedDate": "$opportunity.closingDate",
+      "qty": "$opportunity_product.qty",
+      "account": {
+        "_id": 1,
+        "name": 1
+      },
+      "revenue": "$opportunity_product.totalPrice",
+      "owner": "$opportunity.owner",
+      "organization": "$opportunity.organization"
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "organization": "$organization",
+        "product": "$product",
+        "year": {
+          "$year": "$closedDate"
+        },
+        "month": {
+          "$month": "$closedDate"
+        }
+      },
+      "opportunities": {
+        "$push": {
+          "_id": "$_id",
+          "name": "$name",
+          "account": "$account",
+          "closedDate": "$closedDate",
+          "qty": "$qty",
+          "revenue": "$revenue"
+        }
+      },
+      "totalRecords": {
+        "$sum": 1
+      },
+      "totalRevenue": {
+        "$sum": "$revenue"
+      }
+    }
+  },
+  {
+    "$sort": {
+      "totalRevenue": -1
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "organization": "$_id.organization",
+        "year": "$_id.year",
+        "month": "$_id.month"
+      },
+      "products": {
+        "$push": {
+          "product": "$_id.product",
+          "opportunities": "$opportunities",
+          "totalRecords": "$totalRecords",
+          "totalRevenue": "$totalRevenue"
+        }
+      },
+      "totalRecords": {
+        "$sum": "$totalRecords"
+      },
+      "totalRevenue": {
+        "$sum": "$totalRevenue"
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "organization": "$_id.organization",
+      "year": "$_id.year",
+      "month": "$_id.month",
+      "products": "$products",
+      "totalRecords": 1,
+      "totalRevenue": 1
+    }
+  }
+]

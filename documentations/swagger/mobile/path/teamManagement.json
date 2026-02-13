@@ -1,0 +1,2702 @@
+{
+    "/v0/team-management/area/list": {
+        "get": {
+            "tags": [
+                "team management area"
+            ],
+            "operationId": "areasList",
+            "summary": "areas list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "page",
+                    "in": "query",
+                    "description": "Page number for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "limit",
+                    "in": "query",
+                    "description": "Limit per page for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "search",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                },
+                {
+                    "name": "sortBy",
+                    "in": "query",
+                    "description": "sort by by name or created date",
+                    "type": "string",
+                    "enum": [
+                        "name",
+                        "-name",
+                        "createdDate",
+                        "-createdDate"
+                    ]
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "docs": [
+                                        {
+                                            "_id": "60a22510568720322c00b818",
+                                            "name": "Kalimantan",
+                                            "description": "Area Pulau Kalimantan",
+                                            "createdBy": {
+                                                "_id": "6046d4091a7b0078417da2dd",
+                                                "name": "John Doe"
+                                            }
+                                        }
+                                    ],
+                                    "totalDocs": 1,
+                                    "limit": 10,
+                                    "totalPages": 1,
+                                    "page": 1,
+                                    "pagingCounter": 1,
+                                    "hasPrevPage": false,
+                                    "hasNextPage": false,
+                                    "prevPage": null,
+                                    "nextPage": null
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/area/all": {
+        "get": {
+            "tags": [
+                "team management area"
+            ],
+            "operationId": "areaList",
+            "summary": "area list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "name",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": [
+                                    {
+                                        "_id": "60a2635b84c50e3dfb1eaead",
+                                        "name": "Kalimantan",
+                                        "description": "Area Pulau Kalimantan",
+                                        "sectors": [
+                                            {
+                                                "_id": "60a2637584c50e3dfb1eaeae",
+                                                "name": "Kalimantan Barat",
+                                                "description": "Sector Provinsi Kalimantan barat"
+                                            },
+                                            {
+                                                "_id": "60a2637e84c50e3dfb1eaeaf",
+                                                "name": "Kalimantan Selatan",
+                                                "description": "Sector Provinsi Kalimantan Selatan"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/area/{areaId}": {
+        "get": {
+            "tags": [
+                "team management area"
+            ],
+            "operationId": "getAreaById",
+            "summary": "Get area by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "areaId",
+                    "in": "path",
+                    "description": "area id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "60a22510568720322c00b818",
+                                    "createdBy": {
+                                        "_id": "6046d4091a7b0078417da2dd",
+                                        "name": "John Doe"
+                                    },
+                                    "updatedBy": {
+                                        "_id": "6046d4091a7b0078417da2dd",
+                                        "name": "John Doe"
+                                    },
+                                    "name": "Jawa",
+                                    "description": "Area Pulau Jawa",
+                                    "createdDate": "2021-05-17T08:10:56.971Z",
+                                    "updatedDate": "2021-05-17T08:10:56.971Z"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/area/create": {
+        "post": {
+            "tags": [
+                "team management area"
+            ],
+            "summary": "create area",
+            "operationId": "createArea",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for create area.",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "example": "Jawa"
+                            },
+                            "description": {
+                                "type": "string",
+                                "example": "Area Pulau Jawa"
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "60a22510568720322c00b818"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/area/edit/{areaId}": {
+        "post": {
+            "tags": [
+                "team management area"
+            ],
+            "summary": "edit area",
+            "operationId": "editArea",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "areaId",
+                    "in": "path",
+                    "description": "area id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                },
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for edit lead",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "example": "Kalimantan"
+                            },
+                            "description": {
+                                "type": "string",
+                                "example": "Area Pulau Kalimantan"
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "6054401e89b5cc2d22344757"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/area/delete/{areaId}": {
+        "post": {
+            "tags": [
+                "team management area"
+            ],
+            "operationId": "deleteAreaById",
+            "summary": "delete area by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "areaId",
+                    "in": "path",
+                    "description": "area id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/sector/list": {
+        "get": {
+            "tags": [
+                "team management sector"
+            ],
+            "operationId": "sectorsList",
+            "summary": "sectors list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "page",
+                    "in": "query",
+                    "description": "Page number for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "limit",
+                    "in": "query",
+                    "description": "Limit per page for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "area",
+                    "in": "query",
+                    "description": "id of sector area",
+                    "type": "string"
+                },
+                {
+                    "name": "search",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                },
+                {
+                    "name": "sortBy",
+                    "in": "query",
+                    "description": "sort by by name or created date",
+                    "type": "string",
+                    "enum": [
+                        "name",
+                        "-name",
+                        "createdDate",
+                        "-createdDate"
+                    ]
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "docs": [
+                                        {
+                                            "_id": "60a237e0c4f1a537c1940578",
+                                            "name": "Jawa Barat",
+                                            "description": "Sector Provinsi Jawa barat",
+                                            "area": {
+                                                "_id": "60a23795c4f1a537c1940577",
+                                                "name": "Jawa"
+                                            },
+                                            "createdBy": {
+                                                "_id": "6046d4091a7b0078417da2dd",
+                                                "name": "John Doe"
+                                            }
+                                        }
+                                    ],
+                                    "totalDocs": 1,
+                                    "limit": 10,
+                                    "totalPages": 1,
+                                    "page": 1,
+                                    "pagingCounter": 1,
+                                    "hasPrevPage": false,
+                                    "hasNextPage": false,
+                                    "prevPage": null,
+                                    "nextPage": null
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/sector/all": {
+        "get": {
+            "tags": [
+                "team management sector"
+            ],
+            "operationId": "sectorList",
+            "summary": "sector list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "name",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": [
+                                    {
+                                        "_id": "60a237e0c4f1a537c1940578",
+                                        "createdBy": "6046d4091a7b0078417da2dd",
+                                        "updatedBy": "6046d4091a7b0078417da2dd",
+                                        "name": "Jawa Barat",
+                                        "description": "Sector Provinsi Jawa barat",
+                                        "area": {
+                                            "_id": "60a23795c4f1a537c1940577",
+                                            "name": "Jawa"
+                                        },
+                                        "createdDate": "2021-05-17T09:31:12.958Z",
+                                        "updatedDate": "2021-05-17T09:31:12.958Z"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/sector/{sectorId}": {
+        "get": {
+            "tags": [
+                "team management sector"
+            ],
+            "operationId": "getSectorById",
+            "summary": "Get sector by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "sectorId",
+                    "in": "path",
+                    "description": "sector id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "60a237e0c4f1a537c1940578",
+                                    "createdBy": {
+                                        "_id": "6046d4091a7b0078417da2dd",
+                                        "name": "John Doe"
+                                    },
+                                    "updatedBy": {
+                                        "_id": "6046d4091a7b0078417da2dd",
+                                        "name": "John Doe"
+                                    },
+                                    "name": "Jawa Barat",
+                                    "description": "Sector Provinsi Jawa barat",
+                                    "area": {
+                                        "_id": "60a23795c4f1a537c1940577",
+                                        "name": "Jawa"
+                                    },
+                                    "createdDate": "2021-05-17T09:31:12.958Z",
+                                    "updatedDate": "2021-05-17T09:31:12.958Z"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/sector/create": {
+        "post": {
+            "tags": [
+                "team management sector"
+            ],
+            "summary": "create sector",
+            "operationId": "createSector",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for create sector.",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "example": "Jawa Barat"
+                            },
+                            "description": {
+                                "type": "string",
+                                "example": "Sector Provinsi Jawa barat"
+                            },
+                            "area": {
+                                "type": "string",
+                                "example": "60a23795c4f1a537c1940577"
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "60a22510568720322c00b818"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/sector/edit/{sectorId}": {
+        "post": {
+            "tags": [
+                "team management sector"
+            ],
+            "summary": "edit sector",
+            "operationId": "editSector",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "sectorId",
+                    "in": "path",
+                    "description": "sector id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                },
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for edit lead",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "example": "Kalimantan"
+                            },
+                            "description": {
+                                "type": "string",
+                                "example": "Sector Pulau Kalimantan"
+                            },
+                            "area": {
+                                "type": "string",
+                                "example": "60a228a361b160336282b5ff"
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "6054401e89b5cc2d22344757"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/sector/delete/{sectorId}": {
+        "post": {
+            "tags": [
+                "team management sector"
+            ],
+            "operationId": "deleteSectorById",
+            "summary": "delete sector by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "sectorId",
+                    "in": "path",
+                    "description": "sector id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/group/list": {
+        "get": {
+            "tags": [
+                "team management group"
+            ],
+            "operationId": "groupsList",
+            "summary": "groups list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "page",
+                    "in": "query",
+                    "description": "Page number for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "limit",
+                    "in": "query",
+                    "description": "Limit per page for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "createdBy",
+                    "in": "query",
+                    "description": "search by created by",
+                    "type": "string"
+                },
+                {
+                    "name": "search",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                },
+                {
+                    "name": "area",
+                    "in": "query",
+                    "description": "id of area",
+                    "type": "string"
+                },
+                {
+                    "name": "sector",
+                    "in": "query",
+                    "description": "id of sector",
+                    "type": "string"
+                },
+                {
+                    "name": "sortBy",
+                    "in": "query",
+                    "description": "sort by by name or created date",
+                    "type": "string",
+                    "enum": [
+                        "name",
+                        "-name",
+                        "createdDate",
+                        "-createdDate"
+                    ]
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "docs": [
+                                        {
+                                            "_id": "60b4cafe32c3311c18f40992",
+                                            "area": {
+                                              "allArea": true,
+                                              "areas": [
+                                                {
+                                                  "_id": "60ac65b715f1fc703805cc9c",
+                                                  "name": "Jawa Barat",
+                                                  "description": "area jawa barat"
+                                                },
+                                                {
+                                                  "_id": "60ab5e02ce19ac59a0fef49b",
+                                                  "name": "jakarta",
+                                                  "description": "ibu kota indonesia"
+                                                }
+                                              ]
+                                            },
+                                            "sector": {
+                                              "sectors": [
+                                                {
+                                                  "_id": "60ac65f315f1fc703805cc9d",
+                                                  "name": "Bandung",
+                                                  "description": "Sector Provinsi Jawa Barat"
+                                                },
+                                                {
+                                                  "_id": "60ac658715f1fc703805cc9b",
+                                                  "name": "Jakarta Barat",
+                                                  "description": "Sector Provinsi Jakarta"
+                                                },
+                                                {
+                                                  "_id": "60acc705c9a99a97049b9778",
+                                                  "name": "Jakarta Selatan",
+                                                  "description": "tambah description"
+                                                }
+                                              ],
+                                              "allSector": [
+                                                {
+                                                  "allSector": true,
+                                                  "_id": "60b4cafe32c3311c18f40993",
+                                                  "area": "60ac65b715f1fc703805cc9c"
+                                                },
+                                                {
+                                                  "allSector": true,
+                                                  "_id": "60b4cafe32c3311c18f40994",
+                                                  "area": "60ab5e02ce19ac59a0fef49b"
+                                                }
+                                              ]
+                                            },
+                                            "createdBy": "60753d13b5f0c1136c429082",
+                                            "name": "C Level",
+                                            "id": "60b4cafe32c3311c18f40992"
+                                          },
+                                          {
+                                            "_id": "60b05beb4bc25d892c2201c1",
+                                            "area": {
+                                              "allArea": false,
+                                              "areas": [
+                                                {
+                                                  "_id": "60ac65b715f1fc703805cc9c",
+                                                  "name": "Jawa Barat",
+                                                  "description": "area jawa barat"
+                                                }
+                                              ]
+                                            },
+                                            "sector": {
+                                              "sectors": [
+                                                {
+                                                  "_id": "60ac65f315f1fc703805cc9d",
+                                                  "name": "Bandung",
+                                                  "description": "Sector Provinsi Jawa Barat"
+                                                }
+                                              ],
+                                              "allSector": [
+                                                {
+                                                  "allSector": true,
+                                                  "_id": "60b05beb4bc25d892c2201c2",
+                                                  "area": "60ac65b715f1fc703805cc9c"
+                                                }
+                                              ]
+                                            },
+                                            "createdBy": "60753d13b5f0c1136c429082",
+                                            "name": "Sunda",
+                                            "id": "60b05beb4bc25d892c2201c1"
+                                          },
+                                          {
+                                            "_id": "60ace34a8e41729798419371",
+                                            "area": {
+                                              "allArea": false,
+                                              "areas": [
+                                                {
+                                                  "_id": "60ab5e02ce19ac59a0fef49b",
+                                                  "name": "jakarta",
+                                                  "description": "ibu kota indonesia"
+                                                }
+                                              ]
+                                            },
+                                            "sector": {
+                                              "sectors": [
+                                                {
+                                                  "_id": "60ac658715f1fc703805cc9b",
+                                                  "name": "Jakarta Barat",
+                                                  "description": "Sector Provinsi Jakarta"
+                                                },
+                                                {
+                                                  "_id": "60acc705c9a99a97049b9778",
+                                                  "name": "Jakarta Selatan",
+                                                  "description": "tambah description"
+                                                }
+                                              ],
+                                              "allSector": [
+                                                {
+                                                  "allSector": true,
+                                                  "_id": "60b4b82dab6a4419e4685a2e",
+                                                  "area": "60ab5e02ce19ac59a0fef49b"
+                                                }
+                                              ]
+                                            },
+                                            "createdBy": "60753d13b5f0c1136c429082",
+                                            "name": "Jawa",
+                                            "id": "60ace34a8e41729798419371"
+                                        }
+                                    ],
+                                    "totalDocs": 1,
+                                    "limit": 10,
+                                    "totalPages": 1,
+                                    "page": 1,
+                                    "pagingCounter": 1,
+                                    "hasPrevPage": false,
+                                    "hasNextPage": false,
+                                    "prevPage": null,
+                                    "nextPage": null
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/group/all": {
+        "get": {
+            "tags": [
+                "team management group"
+            ],
+            "operationId": "groupList",
+            "summary": "group list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "name",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": [
+                                    {
+                                        "_id": "60a26a2aa3593b42411da9c3",
+                                        "area": {
+                                            "allArea": false,
+                                            "areas": [
+                                                {
+                                                    "_id": "60a23795c4f1a537c1940577",
+                                                    "name": "Jawa",
+                                                    "description": "Area Pulau Jawa"
+                                                }
+                                            ]
+                                        },
+                                        "sector": {
+                                            "allSector": false,
+                                            "sectors": [
+                                                {
+                                                    "_id": "60a23b936ee59339be28f7b1",
+                                                    "name": "Jawa Tengah",
+                                                    "description": "Sector Provonsi Jawa Timur"
+                                                }
+                                            ]
+                                        },
+                                        "createdBy": "6046d4091a7b0078417da2dd",
+                                        "updatedBy": "6046d4091a7b0078417da2dd",
+                                        "name": "Jawa",
+                                        "createdDate": "2021-05-17T13:05:46.450Z",
+                                        "updatedDate": "2021-05-17T13:06:42.589Z"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/group/{groupId}": {
+        "get": {
+            "tags": [
+                "team management group"
+            ],
+            "operationId": "getGroupById",
+            "summary": "Get group by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "groupId",
+                    "in": "path",
+                    "description": "group id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "60a26a2aa3593b42411da9c3",
+                                    "area": {
+                                        "allArea": false,
+                                        "areas": [
+                                            {
+                                                "_id": "60a23795c4f1a537c1940577",
+                                                "name": "Jawa",
+                                                "description": "Area Pulau Jawa"
+                                            }
+                                        ]
+                                    },
+                                    "sector": {
+                                        "allSector": false,
+                                        "sectors": [
+                                            {
+                                                "_id": "60a23b936ee59339be28f7b1",
+                                                "name": "Jawa Tengah",
+                                                "description": "Sector Provonsi Jawa Timur"
+                                            }
+                                        ]
+                                    },
+                                    "createdBy": {
+                                        "_id": "6046d4091a7b0078417da2dd",
+                                        "name": "John Doe"
+                                    },
+                                    "updatedBy": {
+                                        "_id": "6046d4091a7b0078417da2dd",
+                                        "name": "John Doe"
+                                    },
+                                    "name": "Jawa",
+                                    "createdDate": "2021-05-17T13:05:46.450Z",
+                                    "updatedDate": "2021-05-17T13:06:42.589Z"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/group/create": {
+        "post": {
+            "tags": [
+                "team management group"
+            ],
+            "summary": "create group",
+            "operationId": "createGroup",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for create group.",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "example": "Jawa"
+                            },
+                            "areas" : {
+                                "type" : "array",
+                                "example" : ["60a23795c4f1a537c1940577","60a2635b84c50e3dfb1eaead"]
+                            },
+                            "sectors" : {
+                                "type" : "array",
+                                "example" : ["60a23b936ee59339be28f7b1","60a23cf63c62bd3a9617904b","60a2637584c50e3dfb1eaeae","60a2637e84c50e3dfb1eaeaf"]
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "60a22510568720322c00b818"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/group/edit/{groupId}": {
+        "post": {
+            "tags": [
+                "team management group"
+            ],
+            "summary": "edit group",
+            "operationId": "editGroup",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "groupId",
+                    "in": "path",
+                    "description": "group id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                },
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for edit lead",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "example": "Jawa"
+                            },
+                            "areas" : {
+                                "type" : "array",
+                                "example" : ["60a23795c4f1a537c1940577","60a2635b84c50e3dfb1eaead"]
+                            },
+                            "sectors" : {
+                                "type" : "array",
+                                "example" : ["60a23b936ee59339be28f7b1","60a23cf63c62bd3a9617904b","60a2637584c50e3dfb1eaeae","60a2637e84c50e3dfb1eaeaf"]
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "6054401e89b5cc2d22344757"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/group/delete/{groupId}": {
+        "post": {
+            "tags": [
+                "team management group"
+            ],
+            "operationId": "deleteGroupById",
+            "summary": "delete group by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "groupId",
+                    "in": "path",
+                    "description": "group id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/user/list": {
+        "get": {
+            "tags": [
+                "team management user"
+            ],
+            "operationId": "usersList",
+            "summary": "users list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "page",
+                    "in": "query",
+                    "description": "Page number for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "limit",
+                    "in": "query",
+                    "description": "Limit per page for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "createdBy",
+                    "in": "query",
+                    "description": "search by created by",
+                    "type": "string"
+                },
+                {
+                    "name": "manager",
+                    "in": "query",
+                    "description": "search by manager",
+                    "type": "string"
+                },
+                {
+                    "name": "role",
+                    "in": "query",
+                    "description": "search by role",
+                    "type": "string"
+                },
+                {
+                    "name": "search",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                },
+                {
+                    "name": "group",
+                    "in": "query",
+                    "description": "search by group",
+                    "type": "string"
+                },
+                {
+                    "name": "sortBy",
+                    "in": "query",
+                    "description": "sort by by name or created date",
+                    "type": "string",
+                    "enum": [
+                        "name",
+                        "-name",
+                        "createdDate",
+                        "-createdDate"
+                    ]
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "docs": [
+                                        {
+                                            "_id": "60a2797ef9a1554a8a8fb069",
+                                            "name": "Reizvan",
+                                            "email": "reizvan@arvis.id",
+                                            "role": {
+                                                "_id": "60a27510e7ced0124df88a09",
+                                                "name": "Staff"
+                                            },
+                                            "groups": [
+                                                {
+                                                    "_id": "60a276846ab603491f0a6983",
+                                                    "name": "Jawa"
+                                                }
+                                            ],
+                                            "manager": {
+                                                "_id": "6046d4091a7b0078417da2dd",
+                                                "name": "John Doe"
+                                            },
+                                            "createdBy": {
+                                                "_id": "6046d4091a7b0078417da2dd",
+                                                "name": "John Doe"
+                                            }
+                                        }
+                                    ],
+                                    "totalDocs": 1,
+                                    "limit": 10,
+                                    "totalPages": 1,
+                                    "page": 1,
+                                    "pagingCounter": 1,
+                                    "hasPrevPage": false,
+                                    "hasNextPage": false,
+                                    "prevPage": null,
+                                    "nextPage": null
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/user/all": {
+        "get": {
+            "tags": [
+                "team management user"
+            ],
+            "operationId": "userList",
+            "summary": "user list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "name",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": [
+                                    {
+                                        "_id": "60a2797ef9a1554a8a8fb069",
+                                        "groups": [
+                                            {
+                                                "_id": "60a276846ab603491f0a6983",
+                                                "name": "Jawa"
+                                            }
+                                        ],
+                                        "createdBy": "6046d4091a7b0078417da2dd",
+                                        "updatedBy": "6046d4091a7b0078417da2dd",
+                                        "name": "Reizvan",
+                                        "email": "reizvan@arvis.id",
+                                        "role": {
+                                            "_id": "60a27510e7ced0124df88a09",
+                                            "name": "Staff"
+                                        },
+                                        "manager": "6046d4091a7b0078417da2dd",
+                                        "createdDate": "2021-05-17T14:11:11.018Z",
+                                        "updatedDate": "2021-05-17T14:11:11.018Z"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/user/managers": {
+        "post": {
+            "tags": [
+                "team management user"
+            ],
+            "operationId": "userManagerList",
+            "summary": "user list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "name",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                },
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for get user manager.",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "groups": {
+                                "type": "array",
+                                "example": [
+                                    "60a276846ab603491f0a6983"
+                                ]
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": [
+                                    {
+                                        "_id": "60a2797ef9a1554a8a8fb069",
+                                        "user": "600a9f7ae60dbb088b6efe20",
+                                        "groups": [
+                                            {
+                                                "_id": "60a276846ab603491f0a6983",
+                                                "name": "Jawa"
+                                            }
+                                        ],
+                                        "createdBy": "6046d4091a7b0078417da2dd",
+                                        "updatedBy": "6046d4091a7b0078417da2dd",
+                                        "name": "Reizvan",
+                                        "email": "reizvan@arvis.id",
+                                        "role": {
+                                            "_id": "60a27510e7ced0124df88a09",
+                                            "name": "Staff"
+                                        },
+                                        "manager": "6046d4091a7b0078417da2dd",
+                                        "createdDate": "2021-05-17T14:11:11.018Z",
+                                        "updatedDate": "2021-05-17T14:11:11.018Z"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/user/{userId}": {
+        "get": {
+            "tags": [
+                "team management user"
+            ],
+            "operationId": "getUserById",
+            "summary": "Get user by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "userId",
+                    "in": "path",
+                    "description": "user id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "60a2797ef9a1554a8a8fb069",
+                                    "groups": [
+                                        {
+                                            "_id": "60a276846ab603491f0a6983",
+                                            "name": "Jawa"
+                                        }
+                                    ],
+                                    "createdBy": {
+                                        "_id": "6046d4091a7b0078417da2dd",
+                                        "name": "John Doe"
+                                    },
+                                    "updatedBy": {
+                                        "_id": "6046d4091a7b0078417da2dd",
+                                        "name": "John Doe"
+                                    },
+                                    "name": "Reizvan",
+                                    "email": "reizvan@arvis.id",
+                                    "role": {
+                                        "_id": "60af7d26130443b6856742d2",
+                                        "name": "Manager",
+                                        "accessMenus": {
+                                            "CRM": [
+                                                {
+                                                    "_id": "60af8011d0590eb7eb4091c0",
+                                                    "accessMenu": {
+                                                        "_id": "60a287e7e7ced0124df88a01",
+                                                        "name": "Account"
+                                                    },
+                                                    "accessTypes": [
+                                                        {
+                                                            "_id": "60a287e7e7ced0124df88a16",
+                                                            "name": "Create"
+                                                        },
+                                                        {
+                                                            "_id": "60a287e7e7ced0124df88a13",
+                                                            "name": "Update"
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "SmartDoc": []
+                                        }
+                                    },
+                                    "manager": {
+                                        "_id": "6046d4091a7b0078417da2dd",
+                                        "name": "John Doe"
+                                    },
+                                    "createdDate": "2021-05-17T14:11:11.018Z",
+                                    "updatedDate": "2021-05-17T14:11:11.018Z"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/user/create": {
+        "post": {
+            "tags": [
+                "team management user"
+            ],
+            "summary": "create user",
+            "operationId": "createUser",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for create user.",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "example": "Reizvan"
+                            },
+                            "email": {
+                                "type": "string",
+                                "example": "reizvan@arvis.id"
+                            },
+                            "role": {
+                                "type": "string",
+                                "example": "60a27510e7ced0124df88a09"
+                            },
+                            "manager": {
+                                "type": "string",
+                                "example": "6046d4091a7b0078417da2dd"
+                            },
+                            "groups": {
+                                "type": "array",
+                                "example": [
+                                    "60a276846ab603491f0a6983"
+                                ]
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "60a22510568720322c00b818"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/user/edit/{userId}": {
+        "post": {
+            "tags": [
+                "team management user"
+            ],
+            "summary": "edit user",
+            "operationId": "editUser",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "userId",
+                    "in": "path",
+                    "description": "user id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                },
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for edit lead",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "example": "Reizvan"
+                            },
+                            "email": {
+                                "type": "string",
+                                "example": "reizvan@arvis.id"
+                            },
+                            "role": {
+                                "type": "string",
+                                "example": "60a27510e7ced0124df88a09"
+                            },
+                            "manager": {
+                                "type": "string",
+                                "example": "6046d4091a7b0078417da2dd"
+                            },
+                            "groups": {
+                                "type": "array",
+                                "example": [
+                                    "60a276846ab603491f0a6983"
+                                ]
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "6054401e89b5cc2d22344757"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/user/delete/{userId}": {
+        "post": {
+            "tags": [
+                "team management user"
+            ],
+            "operationId": "deleteUserById",
+            "summary": "delete user by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "userId",
+                    "in": "path",
+                    "description": "user id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/user/access": {
+        "get": {
+            "tags": [
+                "team management user"
+            ],
+            "operationId": "getCurrentUserAccess",
+            "summary": "Get user access",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "60acc42ddfbfb6143a628b10",
+                                    "groups": [
+                                        {
+                                            "_id": "60acc2eab44bed135669dd33",
+                                            "name": "Jawa"
+                                        }
+                                    ],
+                                    "createdBy": "600a9f7ae60dbb088b6efe20",
+                                    "updatedBy": "600a9f7ae60dbb088b6efe20",
+                                    "name": "Alfan",
+                                    "email": "alfandi@arvis.id",
+                                    "role": {
+                                        "_id": "60af7d26130443b6856742d2",
+                                        "name": "Manager",
+                                        "accessMenus": {
+                                            "CRM": [
+                                                {
+                                                    "_id": "60af8011d0590eb7eb4091c0",
+                                                    "accessMenu": {
+                                                        "_id": "60a287e7e7ced0124df88a01",
+                                                        "name": "Account"
+                                                    },
+                                                    "accessTypes": [
+                                                        {
+                                                            "_id": "60a287e7e7ced0124df88a16",
+                                                            "name": "Create"
+                                                        },
+                                                        {
+                                                            "_id": "60a287e7e7ced0124df88a13",
+                                                            "name": "Update"
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "SmartDoc": []
+                                        }
+                                    },
+                                    "manager": {
+                                        "_id": "6046d4091a7b0078417da2dd",
+                                        "name": "John Doe"
+                                    },
+                                    "user": "600a9f7ae60dbb088b6efe20",
+                                    "createdDate": "2021-05-25T09:32:29.384Z",
+                                    "updatedDate": "2021-05-25T09:32:29.384Z",
+                                    "registration": {
+                                        "hadOnBoarding": false,
+                                        "membership": "None",
+                                        "expirationMembership": null,
+                                        "hasExpired": false
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/access-menus": {
+        "get": {
+            "tags": [
+                "team management role"
+            ],
+            "operationId": "accessMenuList",
+            "summary": "access menu list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "name",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": [
+                                    {
+                                        "_id": "60a287e7e7ced0124df88a00",
+                                        "name": "Leads"
+                                    },
+                                    {
+                                        "_id": "60a287e7e7ced0124df88a01",
+                                        "name": "Account"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/access-types": {
+        "get": {
+            "tags": [
+                "team management role"
+            ],
+            "operationId": "accessTypeList",
+            "summary": "access Type list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "name",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                },
+                {
+                    "name": "accessMenu",
+                    "in": "query",
+                    "description": "id of access menu",
+                    "type": "string"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": [
+                                    {
+                                        "_id": "62c12b4361c34a1786f98e57",
+                                        "name": "DKI Jakarta",
+                                        "accessMenu": "9e45e196ea1a4639bbb78f0f"
+                                    },
+                                    {
+                                        "_id": "664f57e9569f40abbd3e85de",
+                                        "name": "Jawa Barat",
+                                        "accessMenu": "9e45e196ea1a4639bbb78f0f"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/role/list": {
+        "get": {
+            "tags": [
+                "team management role"
+            ],
+            "operationId": "rolesList",
+            "summary": "roles list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "page",
+                    "in": "query",
+                    "description": "Page number for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "limit",
+                    "in": "query",
+                    "description": "Limit per page for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "createdBy",
+                    "in": "query",
+                    "description": "search by created by",
+                    "type": "string"
+                },
+                {
+                    "name": "search",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                },
+                {
+                    "name": "sortBy",
+                    "in": "query",
+                    "description": "sort by by name or created date",
+                    "type": "string",
+                    "enum": [
+                        "name",
+                        "-name",
+                        "createdDate",
+                        "-createdDate"
+                    ]
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "docs": [
+                                        {
+                                            "_id": "60af7d26130443b6856742d2",
+                                            "name": "Manager",
+                                            "accessMenus": {
+                                                "CRM": [
+                                                    {
+                                                        "_id": "60af7d26130443b6856742d3",
+                                                        "accessMenu": {
+                                                            "_id": "60a287e7e7ced0124df88a01",
+                                                            "name": "Account"
+                                                        },
+                                                        "accessTypes": [
+                                                            {
+                                                                "_id": "60a287e7e7ced0124df88a16",
+                                                                "name": "Create"
+                                                            },
+                                                            {
+                                                                "_id": "60a287e7e7ced0124df88a13",
+                                                                "name": "Update"
+                                                            }
+                                                        ]
+                                                    }
+                                                ],
+                                                "SmartDoc": []
+                                            },
+                                            "createdBy": {
+                                                "_id": "600a9f7ae60dbb088b6efe20",
+                                                "name": "Ikhsan Alfandi"
+                                            }
+                                        }
+                                    ],
+                                    "totalDocs": 1,
+                                    "limit": 10,
+                                    "totalPages": 1,
+                                    "page": 1,
+                                    "pagingCounter": 1,
+                                    "hasPrevPage": false,
+                                    "hasNextPage": false,
+                                    "prevPage": null,
+                                    "nextPage": null
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/role/all": {
+        "get": {
+            "tags": [
+                "team management role"
+            ],
+            "operationId": "roleList",
+            "summary": "role list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "name",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": [
+                                    {
+                                        "_id": "60af7d26130443b6856742d2",
+                                        "name": "Manager",
+                                        "accessMenus": {
+                                            "CRM": [
+                                                {
+                                                    "_id": "60af7d26130443b6856742d3",
+                                                    "accessMenu": {
+                                                        "_id": "60a287e7e7ced0124df88a01",
+                                                        "name": "Account"
+                                                    },
+                                                    "accessTypes": [
+                                                        {
+                                                            "_id": "60a287e7e7ced0124df88a16",
+                                                            "name": "Create"
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "SmartDoc": []
+                                        },
+                                        "createdDate": "2021-05-27T11:06:14.593Z",
+                                        "createdBy": {
+                                            "_id": "600a9f7ae60dbb088b6efe20",
+                                            "name": "Ikhsan Alfandi"
+                                        },
+                                        "updatedDate": "2021-05-27T11:06:14.593Z",
+                                        "updatedBy": {
+                                            "_id": "600a9f7ae60dbb088b6efe20",
+                                            "name": "Ikhsan Alfandi"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/role/{roleId}": {
+        "get": {
+            "tags": [
+                "team management role"
+            ],
+            "operationId": "getRoleById",
+            "summary": "Get role by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "roleId",
+                    "in": "path",
+                    "description": "role id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "60af7d26130443b6856742d2",
+                                    "name": "Manager",
+                                    "accessMenus": {
+                                        "CRM": [
+                                            {
+                                                "_id": "60af7d26130443b6856742d3",
+                                                "accessMenu": {
+                                                    "_id": "60a287e7e7ced0124df88a01",
+                                                    "name": "Account"
+                                                },
+                                                "accessTypes": [
+                                                    {
+                                                        "_id": "60a287e7e7ced0124df88a16",
+                                                        "name": "Create"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        "SmartDoc": []
+                                    },
+                                    "createdDate": "2021-05-27T11:06:14.593Z",
+                                    "createdBy": {
+                                        "_id": "600a9f7ae60dbb088b6efe20",
+                                        "name": "Ikhsan Alfandi"
+                                    },
+                                    "updatedDate": "2021-05-27T11:06:14.593Z",
+                                    "updatedBy": {
+                                        "_id": "600a9f7ae60dbb088b6efe20",
+                                        "name": "Ikhsan Alfandi"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/role/create": {
+        "post": {
+            "tags": [
+                "team management role"
+            ],
+            "summary": "create role",
+            "operationId": "createRole",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for create role.",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "example": "Manager"
+                            },
+                            "accessMenus": {
+                                "type": "object",
+                                "example": {
+                                    "CRM": [
+                                        {
+                                            "accessMenu": "60a287e7e7ced0124df88a01",
+                                            "accessTypes": [
+                                                "60a287e7e7ced0124df88a16",
+                                                "60a287e7e7ced0124df88a13"
+                                            ]
+                                        }
+                                    ],
+                                    "SmartDoc": [
+                                        {
+                                            "accessMenu": "60a287e7e7ced0124df88a01",
+                                            "accessTypes": [
+                                                "60a287e7e7ced0124df88a16",
+                                                "60a287e7e7ced0124df88a13"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "60a22510568720322c00b818"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/role/edit/{roleId}": {
+        "post": {
+            "tags": [
+                "team management role"
+            ],
+            "summary": "edit role",
+            "operationId": "editRole",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "roleId",
+                    "in": "path",
+                    "description": "role id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                },
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for edit lead",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "example": "Manager"
+                            },
+                            "appAccess": {
+                                "type": "string",
+                                "example": "CRM"
+                            },
+                            "accessMenus": {
+                                "type": "object",
+                                "example": {
+                                    "CRM": [
+                                        {
+                                            "accessMenu": "60a287e7e7ced0124df88a01",
+                                            "accessTypes": [
+                                                "60a287e7e7ced0124df88a16",
+                                                "60a287e7e7ced0124df88a13"
+                                            ]
+                                        }
+                                    ],
+                                    "SmartDoc": [
+                                        {
+                                            "accessMenu": "60a287e7e7ced0124df88a01",
+                                            "accessTypes": [
+                                                "60a287e7e7ced0124df88a16",
+                                                "60a287e7e7ced0124df88a13"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "6054401e89b5cc2d22344757"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/role/delete/{roleId}": {
+        "post": {
+            "tags": [
+                "team management role"
+            ],
+            "operationId": "deleteRoleById",
+            "summary": "delete role by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "roleId",
+                    "in": "path",
+                    "description": "role id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/team-management/approval/activate": {
+        "post": {
+            "tags": [
+                "approval"
+            ],
+            "summary": "change activate status for approval flow",
+            "operationId": "changeActivateApprovalStatus",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for change approval activate status",
+                    "required": true,
+                    "schema": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "app": {
+                                    "type": "string",
+                                    "example": "CRM"
+                                },
+                                "module": {
+                                    "type": "string",
+                                    "example": "Close Opportunity"
+                                },
+                                "isActive": {
+                                    "type": "boolean",
+                                    "example": true
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "6054401e89b5cc2d22344757"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    }
+}

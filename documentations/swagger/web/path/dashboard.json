@@ -1,0 +1,1177 @@
+{
+  "/v0/dashboard/closed-years": {
+    "get": {
+      "tags": ["dashboard closed won"],
+      "operationId": "closedYearsList",
+      "summary": "closed years list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [2022, 2021]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/closed-won-business/sync": {
+    "get": {
+      "tags": ["dashboard closed won"],
+      "operationId": "syncclosedWonBusiness",
+      "summary": "sync closed won business",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "example": {
+                    "_id": "60c0658ea30574e65824edae",
+                    "name": "Closed Won Business",
+                    "updatedDate": "2021-06-11T06:47:57.536Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/closed-won-business": {
+    "get": {
+      "tags": ["dashboard closed won"],
+      "operationId": "getclosedWonBusiness",
+      "summary": "all closed won business",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "closeYear",
+          "in": "query",
+          "description": "filter by closeYear",
+          "type": "number",
+          "allowEmptyValue": true
+        },
+        {
+          "name": "closeQuarter",
+          "in": "query",
+          "description": "closeQuarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "60c01e90a30574e65824edad",
+                  "name": "Sales Leaderboard",
+                  "updatedDate": "2021-06-11T06:47:57.534Z",
+                  "docs": {
+                    "_id": null,
+                    "totalRevenueClosed": 6009200000,
+                    "totalRevenueWon": 1207200000,
+                    "persentageRevenueWon": 20.08919656526659
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/sales-pipeline/sync": {
+    "get": {
+      "tags": ["dashboard sales"],
+      "operationId": "syncSalesPipeline",
+      "summary": "sync sales pipeline",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "60c0658ea30574e65824edae",
+                  "name": "Sales Pipeline",
+                  "updatedDate": "2021-06-11T06:47:57.536Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/sales-pipeline": {
+    "get": {
+      "tags": ["dashboard sales"],
+      "operationId": "getSalesPipeline",
+      "summary": "sales pipeline dashboard",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": [
+            "first",
+            "second",
+            "third",
+            "fourth"
+          ]
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "year": 2021,
+                  "totalOpportunity": 1,
+                  "totalRevenue": 10000000,
+                  "stages": [
+                    {
+                      "_id": "60581ef11abb4503f0ea3961",
+                      "name": "Qualified",
+                      "totalRevenue": 10000000
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/sales-leaderboards/sync": {
+    "get": {
+      "tags": ["dashboard sales"],
+      "operationId": "syncSalesLeaderboard",
+      "summary": "sync sales leader board",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "60c0658ea30574e65824edae",
+                  "name": "Closed Won Business",
+                  "updatedDate": "2021-06-11T06:47:57.536Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/sales-leaderboards": {
+    "get": {
+      "tags": ["dashboard sales"],
+      "operationId": "getSalesLeaderboard",
+      "summary": "all sales leader board",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "60d1e6c14b6b950085a37418",
+                  "name": "Sales Leaderboard",
+                  "organization": "60b5aa004605d22f9b3f323e",
+                  "updatedDate": "2021-06-22T13:33:53.718Z",
+                  "docs": [
+                    {
+                      "_id": "60d1ef8d4777a13b36627764",
+                      "totalOpportunityWon": 4,
+                      "totalRevenueWon": 14000000,
+                      "opportunityTypes": [
+                        {
+                          "totalOpportunityWon": 2,
+                          "totalRevenueWon": 8000000,
+                          "_id": "60581ef11abb4503f0ea3973",
+                          "name": "Competitor"
+                        },
+                        {
+                          "totalOpportunityWon": 1,
+                          "totalRevenueWon": 3000000,
+                          "_id": null,
+                          "name": "unknown"
+                        },
+                        {
+                          "totalOpportunityWon": 1,
+                          "totalRevenueWon": 3000000,
+                          "_id": "60581ef11abb4503f0ea3971",
+                          "name": "New Business"
+                        }
+                      ],
+                      "owner": {
+                        "_id": "600a9f7ae60dbb088b6efe20",
+                        "name": "Ikhsan Alfandi"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/sales-pipeline-rep/sync": {
+    "get": {
+      "tags": ["dashboard sales"],
+      "operationId": "syncSalesPipelineRep",
+      "summary": "sync sales pipeline rep",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "status": "ok",
+                  "code": "200",
+                  "response": {
+                    "_id": "60da9cb9f3120a0d10b93dbd",
+                    "name": "Sales Pipeline Rep",
+                    "organization": "60b5aa004605d22f9b3f323e",
+                    "updatedDate": "2021-06-29T04:08:25.651Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/sales-pipeline-rep": {
+    "get": {
+      "tags": ["dashboard sales"],
+      "operationId": "getSalesPipelineRep",
+      "summary": "sales pipeline rep dashboard",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "semester",
+          "in": "query",
+          "description": "semester",
+          "type": "string",
+          "enum": ["first", "second"]
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "startMonth",
+          "in": "query",
+          "description": "start month filter",
+          "type": "number"
+        },
+        {
+          "name": "endMonth",
+          "in": "query",
+          "description": "end month filter",
+          "type": "number"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "60da9cb9f3120a0d10b93dbd",
+                  "name": "Pipeline by Sales Rep",
+                  "organization": "60b5aa004605d22f9b3f323e",
+                  "updatedDate": "2021-06-29T04:08:25.651Z",
+                  "docs": [
+                    {
+                      "owner": {
+                        "_id": "607ffcc2dbd35e655cc6bf40",
+                        "name": "Sarah khairunnisa"
+                      },
+                      "stages": [
+                        {
+                          "totalOpportunity": 4,
+                          "totalRevenue": 9000000,
+                          "stage": {
+                            "_id": "60581ef11abb4503f0ea3961",
+                            "name": "Qualified"
+                          }
+                        },
+                        {
+                          "totalOpportunity": 3,
+                          "totalRevenue": 636000000,
+                          "stage": {
+                            "_id": "60581ef11abb4503f0ea3962",
+                            "name": "Viable Project"
+                          }
+                        },
+                        {
+                          "totalOpportunity": 1,
+                          "totalRevenue": 0,
+                          "stage": {
+                            "_id": "60581ef11abb4503f0ea3964",
+                            "name": "Negotiation"
+                          }
+                        },
+                        {
+                          "totalOpportunity": 2,
+                          "totalRevenue": 1469400000,
+                          "stage": {
+                            "_id": "60581ef11abb4503f0ea3965",
+                            "name": "Closed"
+                          }
+                        },
+                        {
+                          "totalOpportunity": 1,
+                          "totalRevenue": 0,
+                          "stage": {
+                            "_id": "60581ef11abb4503f0ea3963",
+                            "name": "Present Solution"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/forecast-revenue/sync": {
+    "get": {
+      "tags": ["dashboard forecast"],
+      "operationId": "syncForecastRevenue",
+      "summary": "sync forecast revenue",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "60c0658ea30574e65824edae",
+                  "name": "Forecast Revenue",
+                  "updatedDate": "2021-06-11T06:47:57.536Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/forecast-revenue": {
+    "get": {
+      "tags": ["dashboard forecast"],
+      "operationId": "getForecastRevenue",
+      "summary": "forecast revenue dashboard",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "60d44e7781cb16200d5f7917",
+                  "name": "Forecast Revenue",
+                  "organization": "60b5aa004605d22f9b3f323e",
+                  "updatedDate": "2021-06-24T09:20:55.929Z",
+                  "docs": [
+                    {
+                      "_id": "60d44e777f82030008e2a67a",
+                      "totalRevenue": 1600000000,
+                      "date": "2021-05"
+                    },
+                    {
+                      "_id": "60d44e777f82030008e2a67b",
+                      "totalRevenue": 0,
+                      "date": "2021-04"
+                    },
+                    {
+                      "_id": "60d44e777f82030008e2a67c",
+                      "totalRevenue": 90000123,
+                      "date": "2021-06"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/product-revenue/sync": {
+    "get": {
+      "tags": ["dashboard product"],
+      "operationId": "syncProductRevenue",
+      "summary": "sync product revenue",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "60e5a3b137e12021c1a141c3",
+                  "name": "Product Revenue",
+                  "organization": "60b5a9dc942f1f2f73054950",
+                  "updatedDate": "2021-07-07T12:53:05.405Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/product-revenue": {
+    "get": {
+      "tags": ["dashboard product"],
+      "operationId": "getProduct Revenue",
+      "summary": "product revenue dashboard",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "semester",
+          "in": "query",
+          "description": "semester",
+          "type": "string",
+          "enum": ["first", "second"]
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "startMonth",
+          "in": "query",
+          "description": "start month filter",
+          "type": "number"
+        },
+        {
+          "name": "endMonth",
+          "in": "query",
+          "description": "end month filter",
+          "type": "number"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "60da9cb9f3120a0d10b93dbd",
+                  "name": "Revenue By Product",
+                  "organization": "60b5aa004605d22f9b3f323e",
+                  "updatedDate": "2021-06-29T04:08:25.651Z",
+                  "docs": {
+                    "totalRevenue": 2000,
+                    "topProductRevenue": 1000,
+                    "products": [
+                      {
+                        "product": {
+                          "_id": "60581ef11abb4503f0ea3961",
+                          "name": "Printer"
+                        },
+                        "totalRevenue": 500,
+                        "percentage": 50
+                      },
+                      {
+                        "product": {
+                          "_id": "60581ef11abb4503f0ea3961",
+                          "name": "Mouse"
+                        },
+                        "totalRevenue": 500,
+                        "percentage": 50
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/lead-pipeline/sync": {
+    "get": {
+      "tags": ["dashboard lead"],
+      "operationId": "syncLeadPipeline",
+      "summary": "sync lead pipeline",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "status": "ok",
+                  "code": "200",
+                  "response": {
+                    "_id": "60e5b44ada17d9918ecb893b",
+                    "name": "Lead Pipeline",
+                    "organization": "60b5aa004605d22f9b3f323e",
+                    "updatedDate": "2021-07-07T14:03:54.533Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/lead-pipeline": {
+    "get": {
+      "tags": ["dashboard lead"],
+      "operationId": "getLeadPipeline",
+      "summary": "lead pipeline dashboard",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "semester",
+          "in": "query",
+          "description": "semester",
+          "type": "string",
+          "enum": ["first", "second"]
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "startMonth",
+          "in": "query",
+          "description": "start month filter",
+          "type": "number"
+        },
+        {
+          "name": "endMonth",
+          "in": "query",
+          "description": "end month filter",
+          "type": "number"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "status": "ok",
+                  "code": "200",
+                  "response": {
+                    "_id": "60e5b44ada17d9918ecb893b",
+                    "name": "Lead Pipeline",
+                    "organization": "60b5aa004605d22f9b3f323e",
+                    "updatedDate": "2021-07-07T14:03:54.533Z",
+                    "docs": [
+                      {
+                        "totalLeads": 2,
+                        "status": {
+                          "_id": "60dc96f7be1df2d1c0f3e0ed",
+                          "name": "Converted"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/lead-source/sync": {
+    "get": {
+      "tags": ["dashboard lead"],
+      "operationId": "syncLeadSource",
+      "summary": "sync lead source",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "status": "ok",
+                  "code": "200",
+                  "response": {
+                    "_id": "60e69ccfda17d9918ed79dfb",
+                    "name": "Leads by Source",
+                    "organization": "60b5aa004605d22f9b3f323e",
+                    "updatedDate": "2021-07-08T06:35:59.802Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/lead-source": {
+    "get": {
+      "tags": ["dashboard lead"],
+      "operationId": "getLeadSource",
+      "summary": "lead source dashboard",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "semester",
+          "in": "query",
+          "description": "semester",
+          "type": "string",
+          "enum": ["first", "second"]
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "startMonth",
+          "in": "query",
+          "description": "start month filter",
+          "type": "number"
+        },
+        {
+          "name": "endMonth",
+          "in": "query",
+          "description": "end month filter",
+          "type": "number"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "status": "ok",
+                  "code": "200",
+                  "response": {
+                    "_id": "60e69ccfda17d9918ed79dfb",
+                    "name": "Leads by Source",
+                    "organization": "60b5aa004605d22f9b3f323e",
+                    "updatedDate": "2021-07-08T06:35:59.802Z",
+                    "docs": {
+                      "leadsSource": 25,
+                      "sources": [
+                        {
+                          "totalLeads": 3,
+                          "source": {
+                            "_id": "60581ef11abb4503d0ea3969",
+                            "name": "PPC"
+                          },
+                          "percentage": 12
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/lead-sales-rep/sync": {
+    "get": {
+      "tags": ["dashboard lead"],
+      "operationId": "syncLeadSalesRep",
+      "summary": "sync lead sales rep",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "status": "ok",
+                  "code": "200",
+                  "response": {
+                    "_id": "60e6617cda17d9918ed3f801",
+                    "name": "Lead by Sales Rep",
+                    "organization": "60b5aa004605d22f9b3f323e",
+                    "updatedDate": "2021-07-08T02:22:52.025Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/dashboard/lead-sales-rep": {
+    "get": {
+      "tags": ["dashboard lead"],
+      "operationId": "getLeadSalesRep",
+      "summary": "lead sales rep dashboard",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "semester",
+          "in": "query",
+          "description": "semester",
+          "type": "string",
+          "enum": ["first", "second"]
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "startMonth",
+          "in": "query",
+          "description": "start month filter",
+          "type": "number"
+        },
+        {
+          "name": "endMonth",
+          "in": "query",
+          "description": "end month filter",
+          "type": "number"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "status": "ok",
+                  "code": "200",
+                  "response": {
+                    "_id": "60e6617cda17d9918ed3f801",
+                    "name": "Lead by Sales Rep",
+                    "organization": "60b5aa004605d22f9b3f323e",
+                    "updatedDate": "2021-07-08T02:22:52.025Z",
+                    "docs": [
+                      {
+                        "_id": "600a9f7ae60dbb088b6efe20",
+                        "statuses": [
+                          {
+                            "status": {
+                              "_id": "605838e89beca440ecd733db",
+                              "name": "Contacted"
+                            },
+                            "totalLeads": 4
+                          },
+                          {
+                            "status": {
+                              "_id": "605838e89beca440ecd733da",
+                              "name": "New"
+                            },
+                            "totalLeads": 4
+                          },
+                          {
+                            "status": {
+                              "_id": "60dc96f7be1df2d1c0f3e0ed",
+                              "name": "Converted"
+                            },
+                            "totalLeads": 1
+                          },
+                          {
+                            "status": {
+                              "_id": "605838e89beca440ecd733d9",
+                              "name": "Unqualified"
+                            },
+                            "totalLeads": 2
+                          },
+                          {
+                            "status": {
+                              "_id": "605b171131fc502b4ac2c4cf",
+                              "name": "Nurturing"
+                            },
+                            "totalLeads": 1
+                          }
+                        ],
+                        "totalLeads": 12,
+                        "owner": {
+                          "_id": "600a9f7ae60dbb088b6efe20",
+                          "name": "Ikhsan Alfandi"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  }
+}

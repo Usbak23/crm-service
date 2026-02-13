@@ -1,0 +1,80 @@
+[
+    {
+        "$match": {
+            "isDeleted": false
+        }
+    },
+    {
+        "$lookup": {
+            "from": "lead_statuses",
+            "localField": "status",
+            "foreignField": "_id",
+            "as": "status"
+        }
+    },
+    {
+        "$unwind": {
+            "path": "$status",
+            "preserveNullAndEmptyArrays": true
+        }
+    },
+    {
+        "$group": {
+            "_id": {
+                "status": "$status",
+                "owner": "$owner",
+                "organization": "$organization",
+                "year": {
+                    "$year": "$createdDate"
+                },
+                "month": {
+                    "$month": "$createdDate"
+                }
+            },
+            "totalLeads": {
+                "$sum": 1
+            },
+            "leads": {
+                "$push": {
+                    "_id": "$_id",
+                    "name": "$name",
+                    "title": "$title",
+                    "phone": "$phone",
+                    "email": "$email",
+                    "companyName": "$companyName"
+                }
+            }
+        }
+    },
+    {
+        "$group": {
+            "_id": {
+                "owner": "$_id.owner",
+                "organization": "$_id.organization",
+                "year": "$_id.year",
+                "month": "$_id.month"
+            },
+            "statuses": {
+                "$push": {
+                    "status": "$_id.status",
+                    "leads": "$leads",
+                    "totalLeads": "$totalLeads"
+                }
+            },
+            "totalLeads": {
+                "$sum": "$totalLeads"
+            }
+        }
+    },
+    {
+        "$project": {
+            "_id": 0,
+            "organization": "$_id.organization",
+            "year": "$_id.year",
+            "month": "$_id.month",
+            "owner": "$_id.owner",
+            "totalLeads": 1,
+            "statuses": 1
+        }
+    }
+]

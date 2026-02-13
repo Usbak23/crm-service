@@ -1,0 +1,1151 @@
+{
+  "/v0/master/industries": {
+    "get": {
+      "tags": ["master"],
+      "operationId": "industriesList",
+      "summary": "industries list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "5eddf6957d5162d057717d89",
+                    "name": "Agriculture"
+                  },
+                  {
+                    "_id": "5eddf695f42a55546bd946f1",
+                    "name": "Biotechnology"
+                  },
+                  {
+                    "_id": "5eddf69547cd819c92347523",
+                    "name": "Chemical"
+                  },
+                  {
+                    "_id": "5eddf695658c5771a2166549",
+                    "name": "Construction"
+                  },
+                  {
+                    "_id": "5eddf69515182cd63c665b7f",
+                    "name": "Consulting"
+                  },
+                  {
+                    "_id": "5eddf6958867b2dc2d117627",
+                    "name": "Energy"
+                  },
+                  {
+                    "_id": "5eddf6952aceabdf1430cf80",
+                    "name": "Engineering"
+                  },
+                  {
+                    "_id": "5eddf695e24251d65461c44e",
+                    "name": "Goverment"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/countries": {
+    "get": {
+      "tags": ["master"],
+      "operationId": "countriesList",
+      "summary": "countries list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "9e45e196ea1a4639bbb78f0f",
+                    "name": "Indonesia"
+                  },
+                  {
+                    "_id": "c558f9dfdcd74a7592b46e68",
+                    "name": "Thailand"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/provinces": {
+    "get": {
+      "tags": ["master"],
+      "operationId": "provincesList",
+      "summary": "provinces list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "description": "id of country",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "62c12b4361c34a1786f98e57",
+                    "name": "DKI Jakarta",
+                    "country": "9e45e196ea1a4639bbb78f0f"
+                  },
+                  {
+                    "_id": "664f57e9569f40abbd3e85de",
+                    "name": "Jawa Barat",
+                    "country": "9e45e196ea1a4639bbb78f0f"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/cities": {
+    "get": {
+      "tags": ["master"],
+      "operationId": "citiesList",
+      "summary": "cities list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        },
+        {
+          "name": "province",
+          "in": "query",
+          "description": "id of province",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "d786a43ca3394c219695ac4e",
+                    "name": "Jakarta Pusat",
+                    "province": "62c12b4361c34a1786f98e57"
+                  },
+                  {
+                    "_id": "64302f5e3bda4f7397d12393",
+                    "name": "Jakarta Selatan",
+                    "province": "62c12b4361c34a1786f98e57"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/lead-statuses": {
+    "get": {
+      "tags": ["lead master"],
+      "operationId": "leadStatusesList",
+      "summary": "lead statuses list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "d103ca7853944da6a21653bd",
+                    "name": "Unqualified"
+                  },
+                  {
+                    "_id": "bdd485de4a0448f484ce7a54",
+                    "name": "New"
+                  },
+                  {
+                    "_id": "427e14bb972d487293094d21",
+                    "name": "Contacted"
+                  },
+                  {
+                    "_id": "6d4d716149a44c198ffc0406",
+                    "name": "Qualified"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/lead-ratings": {
+    "get": {
+      "tags": ["lead master"],
+      "operationId": "leadRatingsList",
+      "summary": "lead ratings list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "ecf307075d7b4dec838f3c0f",
+                    "name": "Hot"
+                  },
+                  {
+                    "_id": "8c205dee3d774b80908aa1a3",
+                    "name": "Warm"
+                  },
+                  {
+                    "_id": "ae5225ba30e946ccb9e92a6b",
+                    "name": "Cold"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/lead-sources": {
+    "get": {
+      "tags": ["lead master"],
+      "operationId": "leadSourcesList",
+      "summary": "lead sources list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "93dd8d0dc28b4359b606cf87",
+                    "name": "Telemarketing"
+                  },
+                  {
+                    "_id": "4e5fd9d30f7c4122a746f5d8",
+                    "name": "Sales"
+                  },
+                  {
+                    "_id": "d7479845758a4d2899a6dbe7",
+                    "name": "PPC"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/account-types": {
+    "get": {
+      "tags": ["master"],
+      "operationId": "accountTypesList",
+      "summary": "account types list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "76ef9e546981400bbc3212aa",
+                    "name": "Loyal"
+                  },
+                  {
+                    "_id": "69d01746f1e445c2bd2c7c47",
+                    "name": "Mixed"
+                  },
+                  {
+                    "_id": "d16af2dc7cad41ef80855869",
+                    "name": "Competitor"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/owners": {
+    "get": {
+      "tags": ["master"],
+      "operationId": "ownersList",
+      "summary": "owners list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "76ef9e546981400bbc3212aa",
+                    "name": "Reizvan"
+                  },
+                  {
+                    "_id": "69d01746f1e445c2bd2c7c47",
+                    "name": "Isni"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/opportunity-stages": {
+    "get": {
+      "tags": ["master"],
+      "operationId": "opportunityStagesList",
+      "summary": "opportunity stage types list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "60581ef11abb4503f0ea3961",
+                    "name": "Qualified"
+                  },
+                  {
+                    "_id": "60581ef11abb4503f0ea3962",
+                    "name": "Vlable Project"
+                  },
+                  {
+                    "_id": "60581ef11abb4503f0ea3966",
+                    "name": "Closed - Lost"
+                  },
+                  {
+                    "_id": "60581ef11abb4503f0ea3963",
+                    "name": "Present Solution"
+                  },
+                  {
+                    "_id": "60581ef11abb4503f0ea3965",
+                    "name": "Closed - Won"
+                  },
+                  {
+                    "_id": "60581ef11abb4503f0ea3964",
+                    "name": "Negotiation"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/opportunity-types": {
+    "get": {
+      "tags": ["master"],
+      "operationId": "opportunityTypesList",
+      "summary": "opportunity types list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "60581ef11abb4503f0ea3971",
+                    "name": "New Business"
+                  },
+                  {
+                    "_id": "60581ef11abb4503f0ea3973",
+                    "name": "Competitor"
+                  },
+                  {
+                    "_id": "60581ef11abb4503f0ea3972",
+                    "name": "Existing Business"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/opportunity-lost-reasons": {
+    "get": {
+      "tags": ["master"],
+      "operationId": "opportunityLostReasonsList",
+      "summary": "opportunity lost reasons list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "60581ef11abb4503f0ea3961",
+                    "name": "Lost to Competitor"
+                  },
+                  {
+                    "_id": "60581ef11abb4503f0ea3962",
+                    "name": "Insufficient budget"
+                  },
+                  {
+                    "_id": "60581ef11abb4503f0ea3963",
+                    "name": "No decision / Non-Responsive"
+                  },
+                  { "_id": "60581ef11abb4503f0ea3964", "name": "Price" },
+                  { "_id": "60581ef11abb4503f0ea3965", "name": "Others" }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/case-origins": {
+    "get": {
+      "tags": ["master"],
+      "operationId": "caseOriginsList",
+      "summary": "case origin list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "90581ef11abb4503d0ea3933",
+                    "name": "Social Media"
+                  },
+                  {
+                    "_id": "90581ef11abb4503d0ea3944",
+                    "name": "Web"
+                  },
+                  {
+                    "_id": "90581ef11abb4503d0ea3922",
+                    "name": "Email"
+                  },
+                  {
+                    "_id": "90581ef11abb4503d0ea3911",
+                    "name": "Phone"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/case-priorities": {
+    "get": {
+      "tags": ["master"],
+      "operationId": "casePrioritiesList",
+      "summary": "case priorities list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "90581ef11abb4503d0ea3953",
+                    "name": "High"
+                  },
+                  {
+                    "_id": "90581ef11abb4503d0ea3952",
+                    "name": "Medium"
+                  },
+                  {
+                    "_id": "90581ef11abb4503d0ea3951",
+                    "name": "Low"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/case-reasons": {
+    "get": {
+      "tags": ["master"],
+      "operationId": "caseReasonsList",
+      "summary": "case reasons list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "90581ef11abb4503d0ea3961",
+                    "name": "New Problem"
+                  },
+                  {
+                    "_id": "90581ef11abb4503d0ea3964",
+                    "name": "instruction not clear"
+                  },
+                  {
+                    "_id": "90581ef11abb4503d0ea3965",
+                    "name": "existing problem"
+                  },
+                  {
+                    "_id": "90581ef11abb4503d0ea3963",
+                    "name": "complex functionality"
+                  },
+                  {
+                    "_id": "90581ef11abb4503d0ea3962",
+                    "name": "user did not attend training"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/case-status": {
+    "get": {
+      "tags": ["master"],
+      "operationId": "caseStatusList",
+      "summary": "case status list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "90581ef11abb4503d0ea3971",
+                    "name": "New, Working"
+                  },
+                  {
+                    "_id": "90581ef11abb4503d0ea3973",
+                    "name": "Escalated"
+                  },
+                  {
+                    "_id": "90581ef11abb4503d0ea3972",
+                    "name": "on Hold"
+                  },
+                  {
+                    "_id": "90581ef11abb4503d0ea3974",
+                    "name": "Resolved"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/case-types": {
+    "get": {
+      "tags": ["master"],
+      "operationId": "caseTypesList",
+      "summary": "case types list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "90581ef11abb4503d0ea3981",
+                    "name": "Questions"
+                  },
+                  {
+                    "_id": "90581ef11abb4503d0ea3983",
+                    "name": "feature request"
+                  },
+                  {
+                    "_id": "90581ef11abb4503d0ea3982",
+                    "name": "Technical issue"
+                  },
+                  {
+                    "_id": "90581ef11abb4503d0ea3984",
+                    "name": "other"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/lead-unqualified-reasons": {
+    "get": {
+      "tags": ["lead master"],
+      "operationId": "leadUnqualifiedReasonsList",
+      "summary": "lead unqualified reasons list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "60581ef11abb4503f0ea3961",
+                    "name": "Unable to reach"
+                  },
+                  {
+                    "_id": "60581ef11abb4503f0ea3962",
+                    "name": "Inaccurate data"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/customer-segments": {
+    "get": {
+      "tags": ["master"],
+      "operationId": "customerSegmentsList",
+      "summary": "customer segments list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  { "_id": "60dd6c134a8b6aca7a6ec111", "name": "Enterprise" },
+                  { "_id": "60dd6c134a8b6aca7a6ec112", "name": "Large" },
+                  { "_id": "60dd6c134a8b6aca7a6ec113", "name": "Medium" },
+                  { "_id": "60dd6c134a8b6aca7a6ec114", "name": "Growth" }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/master/quote-statuses": {
+    "get": {
+      "tags": ["master"],
+      "operationId": "quoteStatusesList",
+      "summary": "quote statuses list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "735838e89beca440ecd733d3",
+                    "isVisible": true,
+                    "name": "Approved"
+                  },
+                  {
+                    "_id": "745838e89beca440ecd733d4",
+                    "isVisible": true,
+                    "name": "Rejected"
+                  },
+                  {
+                    "_id": "745838e89beca440ecd733d5",
+                    "isVisible": true,
+                    "name": "Presented"
+                  },
+                  {
+                    "_id": "725838e89beca440ecd733d2",
+                    "isVisible": true,
+                    "name": "In review"
+                  },
+                  {
+                    "_id": "715838e89beca440ecd733d1",
+                    "isVisible": true,
+                    "name": "Draft"
+                  },
+                  {
+                    "_id": "745838e89beca440ecd733d7",
+                    "isVisible": true,
+                    "name": "Denied"
+                  },
+                  {
+                    "_id": "745838e89beca440ecd733d6",
+                    "isVisible": true,
+                    "name": "Accepted"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  }
+}

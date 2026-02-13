@@ -1,0 +1,1610 @@
+{
+  "/v0/report/sales-leaderboard": {
+    "get": {
+      "tags": ["report"],
+      "operationId": "listSalesLeaderboard",
+      "summary": "sales leaderboard report",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "sortBy",
+          "in": "query",
+          "description": "Sort field for search query",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        },
+        {
+          "name": "closeYear",
+          "in": "query",
+          "description": "filter by closeYear",
+          "type": "number",
+          "allowEmptyValue": true
+        },
+        {
+          "name": "closeQuarter",
+          "in": "query",
+          "description": "closeQuarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "docs": [
+                    {
+                      "_id": "60d1ef8c4777a13b36627760",
+                      "totalOpportunity": 1,
+                      "totalRevenue": 1000000,
+                      "types": [
+                        {
+                          "totalOpportunity": 1,
+                          "totalRevenue": 1000000,
+                          "_id": null,
+                          "name": "Unknown",
+                          "opportunities": [
+                            {
+                              "actualRevenue": 1000000,
+                              "_id": "609a14e209d0d5121d3ac9e2",
+                              "name": "PT Maulana Review 3 - Kevin Review 3",
+                              "account": {
+                                "_id": "60cffa9e0f60ce0f1444e047",
+                                "name": "PT Rizki"
+                              },
+                              "closingDate": "2022-05-12T05:24:52.077Z"
+                            }
+                          ]
+                        }
+                      ],
+                      "owner": {
+                        "_id": "600a9bbfe60dbb088b6efd0c",
+                        "name": "Kevin Chandra A"
+                      }
+                    }
+                  ],
+                  "totalDocs": 1,
+                  "limit": 10,
+                  "totalPages": 1,
+                  "page": 1,
+                  "pagingCounter": 1,
+                  "hasPrevPage": false,
+                  "hasNextPage": false,
+                  "prevPage": null,
+                  "nextPage": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/sales-leaderboard/export": {
+    "get": {
+      "tags": ["report"],
+      "summary": "Export report to csv",
+      "operationId": "exportSalesLeaderboard",
+      "produces": ["text/csv"],
+      "parameters": [
+        {
+          "name": "closeYear",
+          "in": "query",
+          "description": "filter by closeYear",
+          "type": "number",
+          "allowEmptyValue": true
+        },
+        {
+          "name": "closeQuarter",
+          "in": "query",
+          "description": "closeQuarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/sales-pipeline": {
+    "get": {
+      "tags": ["report"],
+      "operationId": "listSalesPipeline",
+      "summary": "sales pipeline report",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        },
+        {
+          "name": "closeYear",
+          "in": "query",
+          "description": "filter by closeYear",
+          "type": "number",
+          "allowEmptyValue": true
+        },
+        {
+          "name": "closeQuarter",
+          "in": "query",
+          "description": "closeQuarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "owner",
+          "in": "query",
+          "description": "id of lead owner",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "docs": [
+                    {
+                      "_id": "60581ef11abb4503f0ea3961",
+                      "name": "Qualified",
+                      "totalOpportunity": 1,
+                      "totalRevenue": 10000000,
+                      "opportunities": [
+                        {
+                          "_id": "60c993425071f1205580f4b1",
+                          "name": "PT AMD",
+                          "account": {
+                            "_id": "60c974715071f1205580f418",
+                            "name": "PT AMD"
+                          },
+                          "opportunityType": {
+                            "_id": "60c974715071f1205580f418",
+                            "name": "New Business"
+                          },
+                          "estimationDate": "2021-06-16T06:08:51.038Z",
+                          "revenue": 10000000,
+                          "owner": {
+                            "_id": "60c6f9ac19c90844a1a3764b",
+                            "name": "Ayutari Dian Putri"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "totalDocs": 1,
+                  "limit": 10,
+                  "totalPages": 1,
+                  "page": 1,
+                  "pagingCounter": 1,
+                  "hasPrevPage": false,
+                  "hasNextPage": true,
+                  "prevPage": null,
+                  "nextPage": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/sales-pipeline/export": {
+    "get": {
+      "tags": ["report"],
+      "summary": "Export report to csv",
+      "operationId": "exportSalesPipeline",
+      "produces": ["text/csv"],
+      "parameters": [
+        {
+          "name": "closeYear",
+          "in": "query",
+          "description": "filter by closeYear",
+          "type": "number",
+          "allowEmptyValue": true
+        },
+        {
+          "name": "closeQuarter",
+          "in": "query",
+          "description": "closeQuarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/forecast-revenue": {
+    "get": {
+      "tags": ["report"],
+      "operationId": "listForecastRevenue",
+      "summary": "forecast revenue report",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "sortBy",
+          "in": "query",
+          "description": "Sort field for search query",
+          "type": "string",
+          "enum": ["date", "-date"]
+        },
+        {
+          "name": "owner",
+          "in": "query",
+          "description": "id of lead owner",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "docs": [
+                    {
+                      "date": "2021-07",
+                      "totalOpportunity": 1,
+                      "totalRevenue": 10000000,
+                      "opportunities": [
+                        {
+                          "_id": "60c993425071f1205580f4b1",
+                          "name": "PT AMD",
+                          "account": {
+                            "_id": "60c974715071f1205580f418",
+                            "name": "PT AMD"
+                          },
+                          "stage": {
+                            "_id": "60581ef11abb4503f0ea3961",
+                            "name": "Qualified"
+                          },
+                          "owner": {
+                            "_id": "60c6f9ac19c90844a1a3764b",
+                            "name": "Ayutari Dian Putri"
+                          },
+                          "revenue": 10000000
+                        }
+                      ]
+                    }
+                  ],
+                  "totalOpportunity": 1,
+                  "totalRevenue": 10000000,
+                  "totalDocs": 1,
+                  "limit": 10,
+                  "totalPages": 1,
+                  "page": 1,
+                  "pagingCounter": 1,
+                  "hasPrevPage": false,
+                  "hasNextPage": true,
+                  "prevPage": null,
+                  "nextPage": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/forecast-revenue/export": {
+    "get": {
+      "tags": ["report"],
+      "operationId": "exportForecastRevenueReport",
+      "summary": "export forecast revenue report",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/sales-pipeline-rep": {
+    "get": {
+      "tags": ["report"],
+      "operationId": "listSalesPipelineRep",
+      "summary": "sales pipeline rep report",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "semester",
+          "in": "query",
+          "description": "semester",
+          "type": "string",
+          "enum": ["first", "second"]
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "startMonth",
+          "in": "query",
+          "description": "start month filter",
+          "type": "number"
+        },
+        {
+          "name": "endMonth",
+          "in": "query",
+          "description": "end month filter",
+          "type": "number"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "docs": [
+                    {
+                      "rowNumber": 1,
+                      "owner": {
+                        "_id": "607ffcc2dbd35e655cc6bf40",
+                        "name": "Sarah khairunnisa"
+                      },
+                      "_id": "60d1ef8c4777a13b36627760",
+                      "totalOpportunity": 1,
+                      "totalRevenue": 1000000,
+                      "stages": [
+                        {
+                          "stage": {
+                            "_id": "60581ef11abb4503f0ea3961",
+                            "name": "Qualified"
+                          },
+                          "totalOpportunity": 1,
+                          "totalRevenue": 1000000,
+                          "opportunities": [
+                            {
+                              "_id": "609a14e209d0d5121d3ac9e2",
+                              "name": "PT Maulana Review 3 - Kevin Review 3",
+                              "account": {
+                                "_id": "60cffa9e0f60ce0f1444e047",
+                                "name": "PT Rizki"
+                              },
+                              "closingDate": "2022-05-12T05:24:52.077Z",
+                              "revenue": 1000000
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "totalDocs": 1,
+                  "limit": 10,
+                  "totalPages": 1,
+                  "page": 1,
+                  "pagingCounter": 1,
+                  "hasPrevPage": false,
+                  "hasNextPage": false,
+                  "prevPage": null,
+                  "nextPage": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/sales-pipeline-rep/export": {
+    "get": {
+      "tags": ["report"],
+      "operationId": "exportSalesPipelineRepReport",
+      "summary": "export sales pipeline rep report",
+      "produces": ["text/csv"],
+      "parameters": [
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "semester",
+          "in": "query",
+          "description": "semester",
+          "type": "string",
+          "enum": ["first", "second"]
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "startMonth",
+          "in": "query",
+          "description": "start month filter",
+          "type": "number"
+        },
+        {
+          "name": "endMonth",
+          "in": "query",
+          "description": "end month filter",
+          "type": "number"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/product-revenue": {
+    "get": {
+      "tags": ["report"],
+      "operationId": "listProductRevenue",
+      "summary": "product revenue report",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "semester",
+          "in": "query",
+          "description": "semester",
+          "type": "string",
+          "enum": ["first", "second"]
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "startMonth",
+          "in": "query",
+          "description": "start month filter",
+          "type": "number"
+        },
+        {
+          "name": "endMonth",
+          "in": "query",
+          "description": "end month filter",
+          "type": "number"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "docs": [
+                    {
+                      "month": 1,
+                      "year": 2021,
+                      "totalRecords": 1,
+                      "productRevenue": 10000000,
+                      "opportunities": [
+                        {
+                          "_id": "60c993425071f1205580f4b1",
+                          "name": "PT AMD - Opportunity",
+                          "product": {
+                            "_id": "60c974715071f1205580f418",
+                            "name": "Coal"
+                          },
+                          "account": {
+                            "_id": "60c974715071f1205580f418",
+                            "name": "PT AMD"
+                          },
+                          "qty": 10,
+                          "revenue": 10000000,
+                          "closedDate": "2021-12-12T12:51:21.530Z"
+                        }
+                      ]
+                    }
+                  ],
+                  "totalOpportunity": 1,
+                  "totalRevenue": 10000000,
+                  "totalDocs": 1,
+                  "limit": 10,
+                  "totalPages": 1,
+                  "page": 1,
+                  "pagingCounter": 1,
+                  "hasPrevPage": false,
+                  "hasNextPage": true,
+                  "prevPage": null,
+                  "nextPage": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/product-revenue/export": {
+    "get": {
+      "tags": ["report"],
+      "operationId": "exportProductRevenueReport",
+      "summary": "export product revenue report",
+      "produces": ["text/csv"],
+      "parameters": [
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "semester",
+          "in": "query",
+          "description": "semester",
+          "type": "string",
+          "enum": ["first", "second"]
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "startMonth",
+          "in": "query",
+          "description": "start month filter",
+          "type": "number"
+        },
+        {
+          "name": "endMonth",
+          "in": "query",
+          "description": "end month filter",
+          "type": "number"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/lead-pipeline": {
+    "get": {
+      "tags": ["report"],
+      "operationId": "listLeadPipeline",
+      "summary": "lead pipeline report",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "semester",
+          "in": "query",
+          "description": "semester",
+          "type": "string",
+          "enum": ["first", "second"]
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "startMonth",
+          "in": "query",
+          "description": "start month filter",
+          "type": "number"
+        },
+        {
+          "name": "endMonth",
+          "in": "query",
+          "description": "end month filter",
+          "type": "number"
+        },
+        {
+          "name": "owner",
+          "in": "query",
+          "description": "id of lead owner",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "docs": [
+                    {
+                      "status": {
+                        "_id": "605838e89beca440ecd733d9",
+                        "name": "Unqualified"
+                      },
+                      "totalLeads": 1,
+                      "leads": [
+                        {
+                          "_id": "60c993425071f1205580f4b1",
+                          "name": "Mary Ann",
+                          "title": "CEO",
+                          "phone": "08129873657",
+                          "email": "marry.ann@gmail.com",
+                          "account": {
+                            "_id": "60c974715071f1205580f418",
+                            "name": "PT AMD"
+                          },
+                          "owner": {
+                            "_id": "60c6f9ac19c90844a1a3764b",
+                            "name": "Ayutari Dian Putri"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "totalLead": 1,
+                  "totalDocs": 1,
+                  "limit": 10,
+                  "totalPages": 1,
+                  "page": 1,
+                  "pagingCounter": 1,
+                  "hasPrevPage": false,
+                  "hasNextPage": true,
+                  "prevPage": null,
+                  "nextPage": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/lead-pipeline/export": {
+    "get": {
+      "tags": ["report"],
+      "operationId": "exportLeadPipelineReport",
+      "summary": "export lead pipeline report",
+      "produces": ["text/csv"],
+      "parameters": [
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "semester",
+          "in": "query",
+          "description": "semester",
+          "type": "string",
+          "enum": ["first", "second"]
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "startMonth",
+          "in": "query",
+          "description": "start month filter",
+          "type": "number"
+        },
+        {
+          "name": "endMonth",
+          "in": "query",
+          "description": "end month filter",
+          "type": "number"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/lead-source": {
+    "get": {
+      "tags": ["report"],
+      "operationId": "listLeadSource",
+      "summary": "lead source report",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "semester",
+          "in": "query",
+          "description": "semester",
+          "type": "string",
+          "enum": ["first", "second"]
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "startMonth",
+          "in": "query",
+          "description": "start month filter",
+          "type": "number"
+        },
+        {
+          "name": "endMonth",
+          "in": "query",
+          "description": "end month filter",
+          "type": "number"
+        },
+        {
+          "name": "owner",
+          "in": "query",
+          "description": "id of lead owner",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "docs": [
+                    {
+                      "source": {
+                        "_id": "60581ef11abb4503d0ea3967",
+                        "name": "Telemarketing"
+                      },
+                      "totalLeads": 1,
+                      "leads": [
+                        {
+                          "_id": "60c6cad633c01f4701085057",
+                          "name": "Fadhil",
+                          "title": "CEO",
+                          "companyName": "PT. Test Fadhil",
+                          "phone": "08126843601",
+                          "email": "fadhil@gmail.com",
+                          "owner": {
+                            "_id": "600a9f7ae60dbb088b6efe20",
+                            "name": "Ikhsan Alfandi"
+                          },
+                          "status": {
+                            "_id": "605838e89beca440ecd733d9",
+                            "name": "Unqualified"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "totalLead": 1,
+                  "totalDocs": 1,
+                  "limit": 10,
+                  "totalPages": 1,
+                  "page": 1,
+                  "pagingCounter": 1,
+                  "hasPrevPage": false,
+                  "hasNextPage": true,
+                  "prevPage": null,
+                  "nextPage": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/lead-source/export": {
+    "get": {
+      "tags": ["report"],
+      "operationId": "exportLeadSourceReport",
+      "summary": "export lead source report",
+      "produces": ["text/csv"],
+      "parameters": [
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "semester",
+          "in": "query",
+          "description": "semester",
+          "type": "string",
+          "enum": ["first", "second"]
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "startMonth",
+          "in": "query",
+          "description": "start month filter",
+          "type": "number"
+        },
+        {
+          "name": "endMonth",
+          "in": "query",
+          "description": "end month filter",
+          "type": "number"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/closed-won-business": {
+    "get": {
+      "tags": ["report"],
+      "operationId": "listClosedWonBusiness",
+      "summary": "closed won business report",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "sortBy",
+          "in": "query",
+          "description": "Sort field for search query",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        },
+        {
+          "name": "closeYear",
+          "in": "query",
+          "description": "filter by closeYear",
+          "type": "number"
+        },
+        {
+          "name": "closeQuarter",
+          "in": "query",
+          "description": "closeQuarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "owner",
+          "in": "query",
+          "description": "id of lead owner",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "docs": [
+                    {
+                      "_id": "607402aa7eecfc373066598d",
+                      "estimatedRevenue": 0,
+                      "account": {
+                        "_id": "606bd6ac2fcc5206a4f9f4af",
+                        "name": "Kevin"
+                      },
+                      "name": "PT. Abadi jaya",
+                      "type": {
+                        "_id": "60581ef11abb4503f0ea3971",
+                        "name": "New Business"
+                      },
+                      "stage": {
+                        "_id": "60581ef11abb4503f0ea3964",
+                        "name": "Negotiation"
+                      },
+                      "estimationDate": "2021-03-18T00:00:00.000Z",
+                      "contacts": [
+                        {
+                          "_id": "606c1b07d830542fb058effc",
+                          "name": "Isni"
+                        },
+                        {
+                          "_id": "606ffb7c1d24b43eb86d01cc",
+                          "name": "John"
+                        },
+                        {
+                          "_id": "606ffb941d24b43eb86d01cd",
+                          "name": "Jason"
+                        }
+                      ],
+                      "owner": {
+                        "_id": "5ee353415be9025ee0f1db45",
+                        "name": "Meghan"
+                      }
+                    },
+                    {
+                      "_id": "6073cf5f480812277828268c",
+                      "estimatedRevenue": 0,
+                      "account": {
+                        "_id": "606bd6ac2fcc5206a4f9f4af",
+                        "name": "Kevin"
+                      },
+                      "name": "PT. IJ",
+                      "type": {
+                        "_id": "60581ef11abb4503f0ea3971",
+                        "name": "New Business"
+                      },
+                      "stage": {
+                        "_id": "60581ef11abb4503f0ea3963",
+                        "name": "Present Solution"
+                      },
+                      "estimationDate": "2021-03-18T00:00:00.000Z",
+                      "contacts": [],
+                      "owner": {
+                        "_id": "5ee353415be9025ee0f1db45",
+                        "name": "Meghan"
+                      }
+                    }
+                  ],
+                  "totalDocs": 1,
+                  "limit": 10,
+                  "totalPages": 1,
+                  "page": 1,
+                  "pagingCounter": 1,
+                  "hasPrevPage": false,
+                  "hasNextPage": true,
+                  "prevPage": null,
+                  "nextPage": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/closed-won-business/export": {
+    "get": {
+      "tags": ["report"],
+      "summary": "Export closed won business report to csv",
+      "operationId": "exportClosedWonBusinessReport",
+      "produces": ["text/csv"],
+      "parameters": [
+        {
+          "name": "closeYear",
+          "in": "query",
+          "description": "filter by closeYear",
+          "type": "number"
+        },
+        {
+          "name": "closeQuarter",
+          "in": "query",
+          "description": "closeQuarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/lead-sales-rep": {
+    "get": {
+      "tags": ["report"],
+      "operationId": "listLeadSalesRep",
+      "summary": "lead sales rep report",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "semester",
+          "in": "query",
+          "description": "semester",
+          "type": "string",
+          "enum": ["first", "second"]
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "startMonth",
+          "in": "query",
+          "description": "start month filter",
+          "type": "number"
+        },
+        {
+          "name": "endMonth",
+          "in": "query",
+          "description": "end month filter",
+          "type": "number"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "status": "ok",
+                  "code": "200",
+                  "response": {
+                    "docs": [
+                      {
+                        "_id": "60c6f9ac19c90844a1a3764b",
+                        "statuses": [
+                          {
+                            "status": {
+                              "_id": "605838e89beca440ecd733dc",
+                              "name": "Qualified"
+                            },
+                            "totalLeads": 1,
+                            "leads": [
+                              {
+                                "_id": "60c971d85071f1205580f40b",
+                                "name": "Lele",
+                                "title": "External",
+                                "phone": "08123456789",
+                                "email": "lele@email.com",
+                                "companyName": "PT. Adaro Energy (Tbk)"
+                              }
+                            ]
+                          }
+                        ],
+                        "totalLeads": 1,
+                        "owner": {
+                          "_id": "60c6f9ac19c90844a1a3764b",
+                          "name": "Ayutari Dian Putri"
+                        },
+                        "organization": "60b5aa004605d22f9b3f323e",
+                        "year": 2021
+                      }
+                    ],
+                    "totalDocs": 11,
+                    "limit": 10,
+                    "page": 1,
+                    "totalPages": 2,
+                    "pagingCounter": 1,
+                    "hasPrevPage": false,
+                    "hasNextPage": true,
+                    "prevPage": null,
+                    "nextPage": 2
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/report/lead-sales-rep/export": {
+    "get": {
+      "tags": ["report"],
+      "operationId": "exportLeadSalesRepReport",
+      "summary": "export lead sales rep report",
+      "produces": ["text/csv"],
+      "parameters": [
+        {
+          "name": "year",
+          "in": "query",
+          "description": "filter by year",
+          "type": "number"
+        },
+        {
+          "name": "semester",
+          "in": "query",
+          "description": "semester",
+          "type": "string",
+          "enum": ["first", "second"]
+        },
+        {
+          "name": "quarter",
+          "in": "query",
+          "description": "quarter",
+          "type": "string",
+          "enum": ["first", "second", "third", "fourth"]
+        },
+        {
+          "name": "startMonth",
+          "in": "query",
+          "description": "start month filter",
+          "type": "number"
+        },
+        {
+          "name": "endMonth",
+          "in": "query",
+          "description": "end month filter",
+          "type": "number"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  }
+}

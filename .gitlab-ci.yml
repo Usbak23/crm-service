@@ -1,0 +1,174 @@
+default:
+  image: node:12.16.1
+
+stages:
+  - deploy
+# - build
+
+# variables:
+#   ARVIS_ARTIFACT_BUCKET: "arvis-artifact"
+# crm_app_server_build:
+#   stage: build
+#   cache:
+#     key: ${CI_COMMIT_REF_SLUG}
+#     paths:
+#       - node_modules/
+#   script:
+#     - apt-get update && apt-get install -y zip
+#     - npm install
+#     - find . -type d -exec chmod 775 {} +
+#     - zip -r arvis-crm-server.zip . -x '.git/*' -x '.gitignore' -x './cronjob/*' -x '.env' -x './config/*' -x './logs/*'
+#     - echo 'Build successful'
+#   artifacts:
+#     paths:
+#       - arvis-crm-server.zip
+#     expire_in: 1 hour
+#   when: manual
+#   only:
+#     - staging
+#     - production
+#     - development
+#     - task-runner/development
+#     - task-runner/staging
+
+# crm_app_server_deploy_staging:
+#   stage: deploy
+#   image: python:latest
+#   script:
+#     - "which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )"
+#     - eval $(ssh-agent -s)
+#     - echo "$SSH_PRIVATE_KEY_STAGING" | base64 --decode | tr -d '\r' | ssh-add -
+#     - pip3 install awscli
+#     - echo 'Uploading artifact file'
+#     - aws s3 cp arvis-crm-server.zip s3://$ARVIS_ARTIFACT_BUCKET/staging/crm-app-server/latest/
+#     - aws s3 cp arvis-crm-server.zip s3://$ARVIS_ARTIFACT_BUCKET/staging/crm-app-server/$(date "+%y%m%d%H%M%S")/
+#     - echo 'Deploying staging server'
+#     - ./staging-deploy.sh
+#     - echo 'successfully deployed'
+#   only:
+#     - staging
+
+# crm_app_server_deploy_prod:
+#   stage: deploy
+#   image: python:latest
+#   script:
+#     - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+#     - eval $(ssh-agent -s)
+#     - echo "$SSH_PRIVATE_KEY_PROD" | base64 --decode | tr -d '\r' | ssh-add -
+#     - pip3 install awscli
+#     - echo 'Uploading artifact file'
+#     - aws s3 cp arvis-crm-server.zip s3://$ARVIS_ARTIFACT_BUCKET/production/crm-app-server/latest/
+#     - aws s3 cp arvis-crm-server.zip s3://$ARVIS_ARTIFACT_BUCKET/production/crm-app-server/$(date "+%y%m%d%H%M%S")/
+#     - echo 'Deploying production server'
+#     - ./prod-deploy.sh
+#     - echo 'successfully deployed'
+#   only:
+#     - production
+
+# crm_app_server_deploy_remotedev:
+#   stage: deploy
+#   image: python:latest
+#   script:
+#     - "which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )"
+#     - eval $(ssh-agent -s)
+#     - echo "$SSH_PRIVATE_KEY_DEV" | base64 --decode | tr -d '\r' | ssh-add -
+#     - pip3 install awscli
+#     - echo 'Uploading artifact file'
+#     - aws s3 cp arvis-crm-server.zip s3://$ARVIS_ARTIFACT_BUCKET/development/crm-app-server/latest/
+#     - aws s3 cp arvis-crm-server.zip s3://$ARVIS_ARTIFACT_BUCKET/development/crm-app-server/$(date "+%y%m%d%H%M%S")/
+#     - echo 'Deploying remotedev server'
+#     - ./dev-deploy.sh
+#     - echo 'successfully deployed'
+#   when: manual
+#   only:
+#     - development
+
+# crm_task_runner_deploy_remotedev:
+#   stage: deploy
+#   image: python:latest
+#   script:
+#     - "which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )"
+#     - eval $(ssh-agent -s)
+#     - echo "$SSH_PRIVATE_KEY_DEV" | base64 --decode | tr -d '\r' | ssh-add -
+#     - pip3 install awscli
+#     - echo 'Uploading artifact file'
+#     - aws s3 cp arvis-crm-server.zip s3://$ARVIS_ARTIFACT_BUCKET/development/crm-task-runner/latest/
+#     - aws s3 cp arvis-crm-server.zip s3://$ARVIS_ARTIFACT_BUCKET/development/crm-task-runner/$(date "+%y%m%d%H%M%S")/
+#     - echo 'Deploying remotedev task runner'
+#     - ./dev-task-runner-deploy.sh
+#     - echo 'task runner successfully deployed'
+#   only:
+#     - task-runner/development
+
+# crm_task_runner_deploy_staging:
+#   stage: deploy
+#   image: python:latest
+#   script:
+#     - "which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )"
+#     - eval $(ssh-agent -s)
+#     - echo "$SSH_PRIVATE_KEY_STAGING" | base64 --decode | tr -d '\r' | ssh-add -
+#     - pip3 install awscli
+#     - echo 'Uploading artifact file'
+#     - aws s3 cp arvis-crm-server.zip s3://$ARVIS_ARTIFACT_BUCKET/staging/crm-task-runner/latest/
+#     - aws s3 cp arvis-crm-server.zip s3://$ARVIS_ARTIFACT_BUCKET/staging/crm-task-runner/$(date "+%y%m%d%H%M%S")/
+#     - echo 'Deploying staging task runner'
+#     - ./staging-task-runner-deploy.sh
+#     - echo 'task runner successfully deployed'
+#   only:
+#     - task-runner/staging
+
+# crm_task_runner_deploy_prod:
+#   stage: deploy
+#   image: python:latest
+#   script:
+#     - "which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )"
+#     - eval $(ssh-agent -s)
+#     - echo "$SSH_PRIVATE_KEY_PROD" | base64 --decode | tr -d '\r' | ssh-add -
+#     - pip3 install awscli
+#     - echo 'Uploading artifact file'
+#     - aws s3 cp arvis-crm-server.zip s3://$ARVIS_ARTIFACT_BUCKET/production/crm-task-runner/latest/
+#     - aws s3 cp arvis-crm-server.zip s3://$ARVIS_ARTIFACT_BUCKET/production/crm-task-runner/$(date "+%y%m%d%H%M%S")/
+#     - echo 'Deploying production task runner'
+#     - ./prod-task-runner-deploy.sh
+#     - echo 'task runner successfully deployed'
+#   only:
+#     - task-runner/production
+
+crm_app_serverless_deploy_remotedev:
+  stage: deploy
+  before_script:
+    - sudo npm config set prefix /usr/local
+    - sudo npm install -g serverless
+    - sudo npm install
+    - sudo apt-get update
+  script:
+    - serverless deploy --stage remotedev --verbose
+  environment: remotedev
+  only:
+    - development
+
+crm_app_serverless_deploy_staging:
+  stage: deploy
+  before_script:
+    - sudo npm config set prefix /usr/local
+    - sudo npm install -g serverless
+    - sudo npm install
+    - sudo apt-get update
+  script:
+    - serverless deploy --stage staging --verbose
+  environment: staging
+  only:
+    - staging
+
+crm_app_serverless_deploy_production:
+  stage: deploy
+  before_script:
+    - sudo npm config set prefix /usr/local
+    - sudo npm install -g serverless
+    - sudo npm install
+    - sudo apt-get update
+  script:
+    - serverless deploy --stage production --verbose
+  environment: production
+  only:
+    - production

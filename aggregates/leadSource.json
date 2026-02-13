@@ -1,0 +1,109 @@
+[
+    {
+        "$lookup": {
+            "from": "lead_statuses",
+            "localField": "status",
+            "foreignField": "_id",
+            "as": "status"
+        }
+    },
+    {
+        "$lookup": {
+            "from": "lead_sources",
+            "localField": "source",
+            "foreignField": "_id",
+            "as": "source"
+        }
+    },
+    {
+        "$match": {
+            "isDeleted": false
+        }
+    },
+    {
+        "$unwind": {
+            "path": "$status",
+            "preserveNullAndEmptyArrays": true
+        }
+    },
+    {
+        "$unwind": {
+            "path": "$source",
+            "preserveNullAndEmptyArrays": true
+        }
+    },
+    {
+        "$project": {
+            "_id": 1,
+            "status": 1,
+            "name": 1,
+            "email": 1,
+            "phone": 1,
+            "title": 1,
+            "source": {
+                "_id": {
+                    "$ifNull": [
+                        "$source._id",
+                        null
+                    ]
+                },
+                "name": {
+                    "$ifNull": [
+                        "$source.name",
+                        "Unknown"
+                    ]
+                }
+            },
+            "companyName": 1,
+            "owner": 1,
+            "createdDate": 1,
+            "organization": 1
+        }
+    },
+    {
+        "$group": {
+            "_id": {
+                "source": "$source",
+                "organization": "$organization",
+                "year": {
+                    "$year": "$createdDate"
+                },
+                "month": {
+                    "$month": "$createdDate"
+                }
+            },
+            "totalLeads": {
+                "$sum": 1
+            },
+            "leads": {
+                "$push": {
+                    "_id": "$_id",
+                    "name": "$name",
+                    "title": "$title",
+                    "phone": "$phone",
+                    "email": "$email",
+                    "companyName": "$companyName",
+                    "status": {
+                        "_id": "$status._id",
+                        "name": "$status.name"
+                    },
+                    "owner": "$owner"
+                }
+            }
+        }
+    },
+    {
+        "$project": {
+            "_id": 0,
+            "organization": "$_id.organization",
+            "year": "$_id.year",
+            "month": "$_id.month",
+            "source": {
+                "_id": "$_id.source._id",
+                "name": "$_id.source.name"
+            },
+            "totalLeads": 1,
+            "leads": 1
+        }
+    }
+]

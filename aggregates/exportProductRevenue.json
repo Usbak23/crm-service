@@ -1,0 +1,29 @@
+[
+  {
+    "$unwind": {
+      "path": "$products",
+      "preserveNullAndEmptyArrays": true
+    }
+  },
+  {
+    "$unwind": {
+      "path": "$products.opportunities",
+      "preserveNullAndEmptyArrays": true
+    }
+  },
+  {
+    "$project": {
+      "month": {
+        "$dateToString": {
+          "format": "%Y-%m",
+          "date": "$products.opportunities.closedDate"
+        }
+      },
+      "productName": "$products.product.name",
+      "opportunityName": "$products.opportunities.name",
+      "accountName": "$products.opportunities.account.name",
+      "revenue": "$products.opportunities.revenue",
+      "qty": "$products.opportunities.qty"
+    }
+  }
+]

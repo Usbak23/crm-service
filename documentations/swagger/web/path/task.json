@@ -1,0 +1,715 @@
+{
+  "/v0/task/list": {
+    "get": {
+      "tags": [
+        "task"
+      ],
+      "operationId": "tasksList",
+      "summary": "tasks list",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search by subject",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "description": "filter by status",
+          "type": "string",
+          "enum": ["open", "complete"]
+        },
+        {
+          "name": "sortBy",
+          "in": "query",
+          "description": "sort by by subject or created date",
+          "type": "string",
+          "enum": ["subject", "-subject", "createdDate", "-createdDate"]
+        },
+        {
+          "name": "dueDate",
+          "in": "query",
+          "description": "due date search query",
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "name": "assignedTo",
+          "in": "query",
+          "description": "filter by assigned to",
+          "type": "array",
+          "items": [{
+            "type": "string"
+          }],
+          "default": [""]
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "description": "filter by today or my task",
+          "type": "string",
+          "enum": ["today", "myTask"]
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "docs": [{
+                    "_id": "e67724d4e0514663aaf99675",
+                    "type": "Lead",
+                    "module": {
+                      "_id": "6054401e89b5cc2d22344757",
+                      "name": "Kevin"
+                    },
+                    "assignedTo": {
+                        "_id": "ecf307075d7b4dec838f3c0s",
+                        "name": "Fulan"
+                    },    
+                    "dueDate": "2021-03-18T01:59:57.925Z",
+                    "description": "-",
+                    "subject": "Meeting for product demo",
+                    "status": "open"
+                  }],
+                  "totalDocs": 1,
+                  "limit": 10,
+                  "totalPages": 1,
+                  "page": 1,
+                  "pagingCounter": 1,
+                  "hasPrevPage": false,
+                  "hasNextPage": true,
+                  "prevPage": null,
+                  "nextPage": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/task/all": {
+    "get": {
+      "tags": [
+        "task"
+      ],
+      "operationId": "taskList",
+      "summary": "task list",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "in": "query",
+          "description": "search by type",
+          "type": "string",
+          "enum": ["Lead", "Account", "Contact", "Opportunity"]
+        },
+        {
+          "name": "module",
+          "in": "query",
+          "description": "search by module id",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example":[{
+                  "_id": "e67724d4e0514663aaf99675",
+                  "type": "Lead",
+            "module": {
+                    "_id": "6054401e89b5cc2d22344757",
+                    "name": "Kevin"
+                  },
+                  "assignedTo": {
+                      "_id": "ecf307075d7b4dec838f3c0s",
+                      "name": "Fulan"
+                  },    
+                  "description": "-",
+                  "dueDate": "2021-03-18T01:59:57.925Z",
+                  "subject": "Meeting for product demo",
+                  "status": "open"
+              }]          
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/task/kanban-view": {
+    "get": {
+      "tags": [
+        "task"
+      ],
+      "operationId": "taskKanbanView",
+      "summary": "task list",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "filter",
+          "in": "query",
+          "description": "filter by today or my task",
+          "type": "string",
+          "enum": ["today", "myTask"]
+        },
+        {
+          "name": "dueDate",
+          "in": "query",
+          "description": "filter by due date YYYY-MM-DD",
+          "type": "string"
+        },
+        {
+          "name": "assignedTo",
+          "in": "query",
+          "description": "filter by assigned to",
+          "type": "array",
+          "items": [{
+            "type": "string"
+          }],
+          "default": [""]
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search by subject",
+          "type": "string"
+        },
+        {
+          "name": "sortBy",
+          "in": "query",
+          "description": "sort by by subject or created date",
+          "type": "string",
+          "enum": ["subject", "-subject", "createdDate", "-createdDate"]
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example":[{
+                  "_id": "e67724d4e0514663aaf99675",
+                  "type": "Lead",
+            "module": {
+                    "_id": "6054401e89b5cc2d22344757",
+                    "name": "Kevin"
+                  },
+                  "assignedTo": {
+                      "_id": "ecf307075d7b4dec838f3c0s",
+                      "name": "Fulan"
+                  },    
+                  "description": "-",
+                  "dueDate": "2021-03-18T01:59:57.925Z",
+                  "subject": "Meeting for product demo",
+                  "status": "open"
+              }]          
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/task/{taskId}": {
+    "get": {
+      "tags": [
+        "task"
+      ],
+      "operationId": "getTaskById",
+      "summary": "Get task by id",
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "taskId",
+          "in": "path",
+          "description": "task id",
+          "type": "string",
+          "default": "600741d79eb2530e9611a51f"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example":  {
+                  "_id": "e67724d4e0514663aaf99675",
+                  "type": "Lead",
+                  "module": {
+                      "_id": "6054401e89b5cc2d22344757",
+                      "name": "Kevin"
+                  },
+                  "assignedTo": {
+                      "_id": "ecf307075d7b4dec838f3c0s",
+                      "name": "Fulan"
+                  },    
+                  "description": "-",
+                  "dueDate": "2021-03-18T01:59:57.925Z",
+                  "subject": "Meeting for product demo",
+                  "status": "open",
+                  "createdDate": "2021-03-18T01:59:57.925Z",
+                  "createdBy": {
+                      "_id": "9e45e196ea1a4639bbb78f0f",
+                      "name": "Kevin"
+                  },
+                  "updatedDate": "2021-03-18T01:59:57.925Z",
+                  "updatedBy": {
+                      "_id": "62c12b4361c34a1786f98e57",
+                      "name": "Kevin"
+                  }
+              }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/task/create": {
+    "post": {
+      "tags": [
+        "task"
+      ],
+      "summary": "create task",
+      "operationId": "createTask",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for create task. Available type: [Lead, Account, Contact, Opportunity, Case]",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "Lead"
+              },
+              "module": {
+                "type": "string",
+                "example": "62c12b4361c34a1786f98e57"
+              },
+              "assignedTo": {
+                "type": "string",
+                "example": "62c12b4361c34a1786f98e57"
+              },
+              "dueDate": {
+                "type": "string",
+                "example": "2021-03-18"
+              },
+              "subject": {
+                "type": "string",
+                "example": "Meeting invitation"
+              },
+              "description": {
+                "type": "string",
+                "example": "Meeting for product demo"
+              },
+              "status": {
+                "type": "string",
+                "example": "open"
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "6054401e89b5cc2d22344757"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/task/create-many": {
+    "post": {
+      "tags": [
+        "task"
+      ],
+      "summary": "create multiple task",
+      "operationId": "createMultipleTask",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for create multiple task. Available type: [Lead, Account, Contact, Opportunity]",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "Lead"
+              },
+              "modules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": "62c12b4361c34a1786f98e57"
+                }
+              },
+              "assignedTo": {
+                "type": "string",
+                "example": "62c12b4361c34a1786f98e57"
+              },
+              "dueDate": {
+                "type": "string",
+                "example": "2021-03-18"
+              },
+              "subject": {
+                "type": "string",
+                "example": "Meeting invitation"
+              },
+              "description": {
+                "type": "string",
+                "example": "Meeting for product demo"
+              },
+              "status": {
+                "type": "string",
+                "example": "open"
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/task/edit/{taskId}": {
+    "post": {
+      "tags": [
+        "task"
+      ],
+      "summary": "edit task",
+      "operationId": "editTask",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "taskId",
+          "in": "path",
+          "description": "task id",
+          "type": "string",
+          "default": "600741d79eb2530e9611a51f"
+        },
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for edit lead",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "Lead"
+              },
+              "module": {
+                "type": "string",
+                "example": "62c12b4361c34a1786f98e57"
+              },
+              "assignedTo": {
+                "type": "string",
+                "example": "62c12b4361c34a1786f98e57"
+              },
+              "dueDate": {
+                "type": "string",
+                "example": "2021-03-18"
+              },
+              "subject": {
+                "type": "string",
+                "example": "Meeting invitation"
+              },
+              "description": {
+                "type": "string",
+                "example": "Meeting for product demo"
+              },
+              "status": {
+                "type": "string",
+                "example": "open"
+              },
+              "comment": {
+                "type": "Meeting dilakukan di Sency",
+                "example": "open"
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "6054401e89b5cc2d22344757"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/task/delete/{taskId}": {
+    "post": {
+      "tags": [
+        "task"
+      ],
+      "operationId": "deleteTaskById",
+      "summary": "delete task by id",
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "taskId",
+          "in": "path",
+          "description": "task id",
+          "type": "string",
+          "default": "600741d79eb2530e9611a51f"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/task/change-status": {
+    "post": {
+      "tags": [
+        "task"
+      ],
+      "summary": "change status task",
+      "operationId": "changeStatusTask",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for change status",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "example": "complete"
+              },
+              "taskId": {                
+                  "type": "string",
+                  "example": "5f7befe1a4b9e72fc6541ca0"
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "6054401e89b5cc2d22344757"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  }
+}

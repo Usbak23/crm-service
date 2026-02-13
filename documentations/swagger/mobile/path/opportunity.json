@@ -1,0 +1,1569 @@
+{
+  "/v0/opportunity/list": {
+    "get": {
+      "tags": [
+        "opportunity"
+      ],
+      "operationId": "opportunitiesList",
+      "summary": "opportunities list",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "sortBy",
+          "in": "query",
+          "description": "Sort field for search query",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        },
+        {
+          "name": "stage",
+          "in": "query",
+          "description": "id of stage",
+          "type": "string"
+        },
+        {
+          "name": "closeStatus",
+          "in": "query",
+          "description": "filter by closeStatus",
+          "type": "string",
+          "enum": [
+            "won",
+            "lost"
+          ]
+        },
+        {
+          "name": "closeYear",
+          "in": "query",
+          "description": "filter by closeYear",
+          "type": "number"
+        },
+        {
+          "name": "closeQuarter",
+          "in": "query",
+          "description": "closeQuarter",
+          "type": "string",
+          "enum": [
+            "first",
+            "second",
+            "third",
+            "fourth"
+          ]
+        },
+        {
+          "name": "owner",
+          "in": "query",
+          "description": "id of lead owner",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "docs": [
+                    {
+                      "_id": "607402aa7eecfc373066598d",
+                      "estimatedRevenue": 0,
+                      "account": {
+                        "_id": "606bd6ac2fcc5206a4f9f4af",
+                        "name": "Kevin"
+                      },
+                      "name": "PT. Abadi jaya",
+                      "type": {
+                        "_id": "60581ef11abb4503f0ea3971",
+                        "name": "New Business"
+                      },
+                      "stage": {
+                        "_id": "60581ef11abb4503f0ea3964",
+                        "name": "Negotiation"
+                      },
+                      "estimationDate": "2021-03-18T00:00:00.000Z",
+                      "contacts": [
+                        {
+                          "_id": "606c1b07d830542fb058effc",
+                          "name": "Isni"
+                        },
+                        {
+                          "_id": "606ffb7c1d24b43eb86d01cc",
+                          "name": "John"
+                        },
+                        {
+                          "_id": "606ffb941d24b43eb86d01cd",
+                          "name": "Jason"
+                        }
+                      ],
+                      "owner": {
+                        "_id": "5ee353415be9025ee0f1db45",
+                        "name": "Meghan"
+                      }
+                    },
+                    {
+                      "_id": "6073cf5f480812277828268c",
+                      "estimatedRevenue": 0,
+                      "account": {
+                        "_id": "606bd6ac2fcc5206a4f9f4af",
+                        "name": "Kevin"
+                      },
+                      "name": "PT. IJ",
+                      "type": {
+                        "_id": "60581ef11abb4503f0ea3971",
+                        "name": "New Business"
+                      },
+                      "stage": {
+                        "_id": "60581ef11abb4503f0ea3963",
+                        "name": "Present Solution"
+                      },
+                      "estimationDate": "2021-03-18T00:00:00.000Z",
+                      "contacts": [],
+                      "owner": {
+                        "_id": "5ee353415be9025ee0f1db45",
+                        "name": "Meghan"
+                      }
+                    }
+                  ],
+                  "totalDocs": 1,
+                  "limit": 10,
+                  "totalPages": 1,
+                  "page": 1,
+                  "pagingCounter": 1,
+                  "hasPrevPage": false,
+                  "hasNextPage": true,
+                  "prevPage": null,
+                  "nextPage": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/all": {
+    "get": {
+      "tags": [
+        "opportunity"
+      ],
+      "operationId": "allOpportunity",
+      "summary": "all opportunities",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by opportunity name",
+          "type": "string"
+        },
+        {
+          "name": "account",
+          "in": "query",
+          "description": "id of account",
+          "type": "string"
+        },
+        {
+          "name": "contactId",
+          "in": "query",
+          "description": "id of contact",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "606c1caa5152683678dedd35",
+                    "estimatedRevenue": 0,
+                    "probability": 0,
+                    "account": {
+                      "_id": "606bd6ac2fcc5206a4f9f4af",
+                      "name": "Kevin"
+                    },
+                    "contact": "606c1b07d830542fb058effc",
+                    "name": "PT. Abadi jaya",
+                    "type": {
+                      "_id": "60581ef11abb4503f0ea3971",
+                      "name": "New Business"
+                    },
+                    "stage": {
+                      "_id": "60581ef11abb4503f0ea3963",
+                      "name": "Present Solution"
+                    },
+                    "estimationDate": "2021-03-18T00:00:00.000Z",
+                    "source": {
+                      "_id": "60581ef11abb4503d0ea3967",
+                      "name": "Telemarketing"
+                    },
+                    "description": "-",
+                    "owner": {
+                      "_id": "5ee353415be9025ee0f1db45",
+                      "name": "Meghan"
+                    },
+                    "contacts": [
+                      {
+                        "_id": "606c1b07d830542fb058effc",
+                        "name": "Isni"
+                      },
+                      {
+                        "_id": "606ffb7c1d24b43eb86d01cc",
+                        "name": "John"
+                      },
+                      {
+                        "_id": "606ffb941d24b43eb86d01cd",
+                        "name": "Jason"
+                      }
+                    ],
+                    "createdBy": "5ee353415be9025ee0f1db45",
+                    "updatedBy": "5ee353415be9025ee0f1db45",
+                    "createdDate": "2021-04-06T08:32:42.185Z",
+                    "updatedDate": "2021-04-06T08:32:42.185Z",
+                    "displayName": "PT. Abadi jaya - Kevin"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/{opportunityId}": {
+    "get": {
+      "tags": [
+        "opportunity"
+      ],
+      "operationId": "getOpportunityById",
+      "summary": "Get opportunity by id",
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "opportunityId",
+          "in": "path",
+          "description": "opportunity id",
+          "type": "string",
+          "default": "606096e1c3161512ffcd37a6"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "608f9322c39eb6325caacfa0",
+                  "approval": {
+                    "_id": "608f9322c39eb6325caacfa0",
+                    "request": "610f9e23aa0d4c858a336278",
+                    "workflow": {
+                      "app": "CRM",
+                      "module": "Close Opportunity"
+                    },
+                    "outcome": "in-progress",
+                    "status": "Waiting for manager approval",
+                    "message": null,
+                    "actionBy": {
+                      "_id": "600a9bbfe60dbb088b6efd0c",
+                      "name": "Kevin Chandra A"
+                    }
+                  },
+                  "estimatedRevenue": 0,
+                  "probability": 0,
+                  "name": "PT John Pantau",
+                  "account": {
+                    "_id": "608f9322c39eb6325caacf9e",
+                    "name": "PT John Pantau"
+                  },
+                  "source": null,
+                  "estimationDate": "2021-05-04T06:07:00.000Z",
+                  "stage": {
+                    "_id": "60581ef11abb4503f0ea3961",
+                    "name": "Qualified"
+                  },
+                  "owner": {
+                    "_id": "60753d13b5f0c1136c429082",
+                    "name": "Eko Setyo Yuliatno"
+                  },
+                  "actualRevenue": 20010000,
+                  "contacts": [
+                    {
+                      "_id": "608f9322c39eb6325caacf9f",
+                      "name": "John"
+                    }
+                  ],
+                  "products": [
+                    {
+                      "_id": "608905382dfd9045e4d70d03",
+                      "name": "Mesin Bubut",
+                      "price": 10000000,
+                      "code": "MB001",
+                      "qty": 2,
+                      "salesPrice": 8000000,
+                      "discount": 10,
+                      "totalPrice": 7200000
+                    },
+                    {
+                      "_id": "608905382dfd9045e4d70d03",
+                      "name": "Mesin Bubut",
+                      "price": 10000000,
+                      "code": "MB001",
+                      "qty": 2,
+                      "salesPrice": 8000000,
+                      "discount": 10,
+                      "totalPrice": 7200000
+                    },
+                    {
+                      "_id": "607d26901d59b631802bd9fb",
+                      "name": "Bayam Ungu",
+                      "price": 10000000,
+                      "code": "B123",
+                      "qty": 2,
+                      "salesPrice": 8000000,
+                      "discount": 10,
+                      "totalPrice": 7200000
+                    }
+                  ],
+                  "files": [
+                    {
+                      "isDeleted": false,
+                      "_id": "60f90a714e68eb2345bdd0b3",
+                      "title": "test (1).jpeg",
+                      "uploadedDate": "2021-07-22T06:04:33.858Z",
+                      "size": "72 KB"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/create": {
+    "post": {
+      "tags": [
+        "opportunity"
+      ],
+      "summary": "create opportunity",
+      "operationId": "createOpportunity",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for create opportunity",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "account": {
+                "type": "string",
+                "example": "606bd6ac2fcc5206a4f9f4af"
+              },
+              "contacts": {
+                "type": "array",
+                "example": [
+                  "606c1b07d830542fb058effc",
+                  "606ffb7c1d24b43eb86d01cc",
+                  "606ffb941d24b43eb86d01cd"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "example": "PT. Abadi jaya"
+              },
+              "type": {
+                "type": "string",
+                "example": "60581ef11abb4503f0ea3971"
+              },
+              "stage": {
+                "type": "string",
+                "example": "60581ef11abb4503f0ea3963"
+              },
+              "estimatedRevenue": {
+                "type": "number",
+                "example": 0
+              },
+              "source": {
+                "type": "string",
+                "example": "60581ef11abb4503d0ea3967"
+              },
+              "description": {
+                "type": "string",
+                "example": "-"
+              },
+              "owner": {
+                "type": "string",
+                "example": "5ee353415be9025ee0f1db45"
+              },
+              "estimationDate": {
+                "type": "string",
+                "example": "2021-03-18"
+              },
+              "probability": {
+                "type": "number",
+                "example": 0
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "6054401e89b5cc2d22344757",
+                  "name": "Kevin"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/edit/{opportunityId}": {
+    "post": {
+      "tags": [
+        "opportunity"
+      ],
+      "summary": "edit opportunity",
+      "operationId": "editOpportunity",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "opportunityId",
+          "in": "path",
+          "description": "opportunity id",
+          "type": "string",
+          "default": "600741d79eb2530e9611a51f"
+        },
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for edit opportunity",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "account": {
+                "type": "string",
+                "example": "606bd6ac2fcc5206a4f9f4af"
+              },
+              "name": {
+                "type": "string",
+                "example": "PT. Abadi jaya"
+              },
+              "contacts": {
+                "type": "array",
+                "example": [
+                  "606c1b07d830542fb058effc",
+                  "606ffb7c1d24b43eb86d01cc",
+                  "606ffb941d24b43eb86d01cd"
+                ]
+              },
+              "type": {
+                "type": "string",
+                "example": "60581ef11abb4503f0ea3971"
+              },
+              "stage": {
+                "type": "string",
+                "example": "60581ef11abb4503f0ea3963"
+              },
+              "estimatedRevenue": {
+                "type": "number",
+                "example": 0
+              },
+              "source": {
+                "type": "string",
+                "example": "60581ef11abb4503d0ea3967"
+              },
+              "description": {
+                "type": "string",
+                "example": "-"
+              },
+              "owner": {
+                "type": "string",
+                "example": "5ee353415be9025ee0f1db45"
+              },
+              "estimationDate": {
+                "type": "string",
+                "example": "2021-03-18"
+              },
+              "probability": {
+                "type": "number",
+                "example": 0
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "6054401e89b5cc2d22344757",
+                  "name": "Kevin"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/delete/{opportunityId}": {
+    "post": {
+      "tags": [
+        "opportunity"
+      ],
+      "summary": "delete opportunity",
+      "operationId": "deleteOpportunity",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "opportunityId",
+          "in": "path",
+          "description": "opportunity id",
+          "type": "string",
+          "default": "600741d79eb2530e9611a51f"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/delete-many": {
+    "post": {
+      "tags": [
+        "opportunity"
+      ],
+      "summary": "delete multiple opportunity",
+      "operationId": "deleteMultipleOpportunity",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for delete multiple",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "opportunities": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": "606ffef57749153028521f31"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/change-stage": {
+    "post": {
+      "tags": [
+        "opportunity"
+      ],
+      "summary": "change stage opportunity",
+      "operationId": "changeStageOpportunity",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for change stage",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "stage": {
+                "type": "string",
+                "example": "5ee353415be9025ee0f1db45"
+              },
+              "opportunities": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": "606c31ae87bb1d0858bce2a9"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/change-owner": {
+    "post": {
+      "tags": [
+        "opportunity"
+      ],
+      "summary": "change owner opportunity",
+      "operationId": "changeOwnerOpportunity",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for change owner",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "example": "5ee353415be9025ee0f1db45"
+              },
+              "opportunities": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": "606c31ae87bb1d0858bce2a9"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/opportunity-contact": {
+    "post": {
+      "tags": [
+        "opportunity"
+      ],
+      "summary": "change contact opportunity",
+      "operationId": "changeContactOpportunity",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for change contact",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "opportunity": {
+                "type": "string",
+                "example": "5ee353415be9025ee0f1db45"
+              },
+              "contacts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": "606c31ae87bb1d0858bce2a9"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/stage-histories/{opportunityId}": {
+    "get": {
+      "tags": [
+        "opportunity"
+      ],
+      "operationId": "getOpportunityHistoryById",
+      "summary": "Get opportunity History by opportunity id",
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "opportunityId",
+          "in": "path",
+          "description": "opportunity id",
+          "type": "string",
+          "default": "606096e1c3161512ffcd37a6"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "opportunity": {
+                      "_id": "606c1caa5152683678dedd35",
+                      "name": "PT. Abadi Jaya"
+                    },
+                    "stage": {
+                      "_id": "60581ef11abb4503f0ea3963",
+                      "name": "Present Solution"
+                    },
+                    "createdDate": "2021-04-06T08:32:42.185Z"
+                  },
+                  {
+                    "opportunity": {
+                      "_id": "606c1caa5152683678dedd35",
+                      "name": "PT. Jaya Abadi"
+                    },
+                    "stage": {
+                      "_id": "60581ef11abb4503f0ea3963",
+                      "name": "Qualified"
+                    },
+                    "createdDate": "2021-05-06T08:32:42.185Z"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/closed": {
+    "post": {
+      "tags": [
+        "opportunity"
+      ],
+      "summary": "edit opportunity close",
+      "operationId": "editOpportunityClose",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for edit opportunity closed",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "opportunity": {
+                "type": "string",
+                "example": "606bd6ac2fcc5206a4f9f4af"
+              },
+              "stage": {
+                "type": "string",
+                "example": "60581ef11abb4503f0ea3965"
+              },
+              "status": {
+                "type": "string",
+                "example": "lost"
+              },
+              "reason": {
+                "type": "string",
+                "example": "60581ef11abb4503f0ea3962"
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/closed-approved/{opportunityId}": {
+    "post": {
+      "tags": [
+        "opportunity"
+      ],
+      "summary": "close opportunity approved",
+      "operationId": "closeOpportunityapproved",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "opportunityId",
+          "in": "path",
+          "description": "opportunity id",
+          "type": "string",
+          "default": "600741d79eb2530e9611a51f"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/manage-products/{opportunityId}": {
+    "post": {
+      "tags": [
+        "opportunity"
+      ],
+      "summary": "manage opportunity product",
+      "operationId": "manageOpportunityProduct",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "opportunityId",
+          "in": "path",
+          "description": "opportunity id",
+          "type": "string",
+          "default": "608fb04d7eecfa2b5ccfaaa7"
+        },
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for manage opportunity product",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "products": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "example": {
+                    "_id": "606bd6ac2fcc5206a4f9f4af",
+                    "qty": 2,
+                    "salesPrice": 400000000,
+                    "discount": 10
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "6054401e89b5cc2d22344757"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/upload-file/{opportunityId}": {
+    "post": {
+      "tags": [
+        "opportunity"
+      ],
+      "operationId": "uploadOpportunityFile",
+      "summary": "upload opportunity file",
+      "consumes": [
+        "multipart/form-data"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "opportunityId",
+          "in": "path",
+          "description": "opportunity id",
+          "type": "string",
+          "default": "60f136209847bf000831d6bc"
+        },
+        {
+          "in": "formData",
+          "name": "fileOpportunity",
+          "type": "file",
+          "description": "Upload opportunity file"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": "response"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/delete-file/{opportunityId}/{fileId}": {
+    "post": {
+      "tags": [
+        "opportunity"
+      ],
+      "operationId": "deleteOpportunityFile",
+      "summary": "delete opportunity file",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "opportunityId",
+          "in": "path",
+          "description": "opportunity id",
+          "type": "string",
+          "default": "60f136209847bf000831d6bc"
+        },
+        {
+          "name": "fileId",
+          "in": "path",
+          "description": "file opportunity id",
+          "type": "string",
+          "default": "608fb04d7eecfa2b5ccfaaa7"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": "response"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/download-file/{opportunityId}/{fileId}": {
+    "get": {
+      "tags": [
+        "opportunity"
+      ],
+      "operationId": "downloadOpportunityFile",
+      "summary": "download opportunity file",
+      "produces": [
+        "application/pdf",
+        "image/*"
+      ],
+      "parameters": [
+        {
+          "name": "opportunityId",
+          "in": "path",
+          "description": "opportunity id",
+          "type": "string",
+          "default": "60f136209847bf000831d6bc"
+        },
+        {
+          "name": "fileId",
+          "in": "path",
+          "description": "file opportunity id",
+          "type": "string",
+          "default": "608fb04d7eecfa2b5ccfaaa7"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": "response"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/preview-file/{opportunityId}/{fileId}": {
+    "get": {
+      "tags": [
+        "opportunity"
+      ],
+      "operationId": "previewOpportunityFile",
+      "summary": "previe opportunity file",
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "opportunityId",
+          "in": "path",
+          "description": "opportunity id",
+          "type": "string",
+          "default": "60f136209847bf000831d6bc"
+        },
+        {
+          "name": "fileId",
+          "in": "path",
+          "description": "file opportunity id",
+          "type": "string",
+          "default": "608fb04d7eecfa2b5ccfaaa7"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKCh=="
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/get-all-file/{opportunityId}": {
+    "get": {
+      "tags": [
+        "opportunity"
+      ],
+      "operationId": "getAllOpportunityFile",
+      "summary": "get all opportunity file",
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "opportunityId",
+          "in": "path",
+          "description": "opportunity id",
+          "type": "string",
+          "default": "60f136209847bf000831d6bc"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "description": "filter",
+          "type": "string",
+          "enum": [
+            "All",
+            "Recently Uploaded",
+            "Last 7 Days",
+            "Last 2 Weeks",
+            "This Month"
+          ]
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "docs": [
+                    {
+                      "_id": "60f9461e0b40b623532d7980",
+                      "title": "test (1) (1).jpeg",
+                      "uploadedDate": "2021-06-30T10:19:10.405Z",
+                      "size": "72 KB"
+                    },
+                    {
+                      "_id": "60f94d5eaacad90fada0d9dd",
+                      "title": "racoon.jpg",
+                      "uploadedDate": "2021-07-22T10:50:06.803Z",
+                      "size": "43 KB"
+                    },
+                    {
+                      "_id": "60fe91febf920f00083306d0",
+                      "title": "Screenshot from 2021-07-26 16-54-01.png",
+                      "uploadedDate": "2021-07-26T10:44:14.602Z",
+                      "size": "310 KB"
+                    }
+                  ],
+                  "totalDocs": 3,
+                  "limit": 10,
+                  "page": 1,
+                  "totalPages": 1,
+                  "pagingCounter": 1,
+                  "hasPrevPage": false,
+                  "hasNextPage": false,
+                  "prevPage": null,
+                  "nextPage": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/opportunity/product/{opportunityId}": {
+    "get": {
+      "tags": [
+        "opportunity"
+      ],
+      "operationId": "getProductListByOpportunityId",
+      "summary": "Get product list by opportunity id",
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        },
+        {
+          "name": "opportunityId",
+          "in": "path",
+          "description": "opportunity id",
+          "type": "string",
+          "default": "606096e1c3161512ffcd37a6"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "docs": [
+                    {
+                      "_id": "60fe64abb1fc4900084b7551",
+                      "qty": 1,
+                      "salesPrice": 800000,
+                      "discount": 50,
+                      "totalPrice": 800000,
+                      "name": "Teh Kotak",
+                      "code": "T-001",
+                      "description": null,
+                      "price": 1000000
+                    },
+                    {
+                      "_id": "60fe65af0bbc1f0008e297a7",
+                      "qty": 1,
+                      "salesPrice": 1000000,
+                      "discount": 50,
+                      "totalPrice": 500000,
+                      "name": "Coal Lignite",
+                      "code": "C-01",
+                      "description": "test",
+                      "price": 1767700
+                    }
+                  ],
+                  "totalDocs": 2,
+                  "limit": 10,
+                  "page": 1,
+                  "totalPages": 1,
+                  "pagingCounter": 1,
+                  "hasPrevPage": false,
+                  "hasNextPage": false,
+                  "prevPage": null,
+                  "nextPage": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  }
+}

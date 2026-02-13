@@ -1,0 +1,702 @@
+{
+  "/v0/account/list": {
+    "get": {
+      "tags": [
+        "account"
+      ],
+      "operationId": "accountsList",
+      "summary": "accounts list",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "sortBy",
+          "in": "query",
+          "description": "Sort field for search query",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "description": "id of account type",
+          "type": "string"
+        },
+        {
+          "name": "owner",
+          "in": "query",
+          "description": "id of lead owner",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "docs": [
+                    {
+                      "_id": "6c6aad39aa8e47019abdb7de",
+                      "name": "PT. Abadi Jaya",
+                      "city": "Jakarta Pusat",
+                      "phone": "021902930121",
+                      "annualRevenue": 3000000,
+                      "type": {
+                        "_id": "76ef9e546981400bbc3212aa",
+                        "name": "Loyal"
+                      },
+                      "owner": {
+                        "_id": "ecf307075d7b4dec838f3c0s",
+                        "name": "Fulan"
+                      },
+                      "createdDate": "2021-03-18T01:59:57.925Z",
+                      "updatedDate": "2021-03-18T02:00:13.619Z"
+                    }
+                  ],
+                  "totalDocs": 1,
+                  "limit": 10,
+                  "totalPages": 1,
+                  "page": 1,
+                  "pagingCounter": 1,
+                  "hasPrevPage": false,
+                  "hasNextPage": true,
+                  "prevPage": null,
+                  "nextPage": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/account/all": {
+    "get": {
+      "tags": [
+        "account"
+      ],
+      "operationId": "allAccount",
+      "summary": "all account",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by account name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example":[{
+                  "_id": "e67724d4e0514663aaf99675",
+                  "name": "Budi",
+                  "displayName": "Budi"
+              }]          
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/account/{accountId}": {
+    "get": {
+      "tags": [
+        "account"
+      ],
+      "operationId": "getAccountById",
+      "summary": "Get account by id",
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "description": "account id",
+          "type": "string",
+          "default": "606096e1c3161512ffcd37a6"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "type": {
+                    "_id": "76ef9e546981400bbc3212aa",
+                    "name": "Loyal"
+                  },
+                  "name": "PT. Abadi",
+                  "phone": "0927182273",
+                  "annualRevenue": 3000000,
+                  "description": "",
+                  "totalEmployees": 20,
+                  "industry": {
+                    "_id": "5eddf6957d5162d057717d89",
+                    "name": "Agriculture"
+                  },
+                  "owner": {
+                    "_id": "ecf307075d7b4dec838f3c0f",
+                    "name": "Kevin"
+                  },
+                  "officeCountry": {
+                    "_id": "ecf307075d7b4dec838f3c0f",
+                    "name": "Indonesia"
+                  },
+                  "officeProvince": {
+                    "_id": "62c12b4361c34a1786f98e57",
+                    "name": "DKI Jakarta",
+                    "country": "9e45e196ea1a4639bbb78f0f"
+                  },
+                  "officeCity": {
+                    "_id": "64302f5e3bda4f7397d12393",
+                    "name": "Jakarta Selatan",
+                    "province": "62c12b4361c34a1786f98e57"
+                  },
+                  "officePostalCode": "2345",
+                  "officeStreet": "Jakarta Selatan",
+                  "factoryCountry": {
+                    "_id": "ecf307075d7b4dec838f3c0f",
+                    "name": "Indonesia"
+                  },
+                  "factoryProvince": {
+                    "_id": "62c12b4361c34a1786f98e57",
+                    "name": "DKI Jakarta",
+                    "country": "9e45e196ea1a4639bbb78f0f"
+                  },
+                  "factoryCity": {
+                    "_id": "64302f5e3bda4f7397d12393",
+                    "name": "Jakarta Selatan",
+                    "province": "62c12b4361c34a1786f98e57"
+                  },
+                  "factoryPostalCode": "783746",
+                  "factoryStreet": "Jakarta Utara",
+                  "createdDate": "2021-03-18T01:59:57.925Z",
+                  "createdBy": {
+                    "_id": "ecf307075d7b4dec838f3c0f",
+                    "name": "Hot"
+                  },
+                  "updatedDate": "2021-03-18T01:59:57.925Z",
+                  "updatedBy": {
+                    "_id": "ecf307075d7b4dec838f3c0f",
+                    "name": "Hot"
+                  },
+                  "customerSegments": {
+                    "_id": "60dd6c134a8b6aca7a6ec113",
+                    "name": "Medium"
+                  },
+                  "isSendEmail": false,
+                  "isTransferContact": false,
+                  "isTransferOpportunities": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/account/create": {
+    "post": {
+      "tags": [
+        "account"
+      ],
+      "summary": "create account",
+      "operationId": "createAccount",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for create account",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "605838e89beca440ecd733e2"
+              },
+              "name": {
+                "type": "string",
+                "example": "Kevin"
+              },
+              "phone": {
+                "type": "string",
+                "example": "0921253674859"
+              },
+              "description": {
+                "type": "string",
+                "example": "PT. ABC"
+              },
+              "annualRevenue": {
+                "type": "number",
+                "example": 20000000
+              },
+              "totalEmployees": {
+                "type": "number",
+                "example": 20
+              },
+              "industry": {
+                "type": "string",
+                "example": "60581da075a0027dc718f606"
+              },
+              "owner": {
+                "type": "string",
+                "example": "bdd485de4a0448f484ce7a54"
+              },
+              "officeCountry": {
+                "type": "string",
+                "example": "6058175a003ffcdfc2b74627"
+              },
+              "officeProvince": {
+                "type": "string",
+                "example": "5ebe59c705c5b0e073a2781b"
+              },
+              "officeCity": {
+                "type": "string",
+                "example": "5ebe59c7331c83a34baf723e"
+              },
+              "officePostalCode": {
+                "type": "string",
+                "example": "24442"
+              },
+              "officeStreet": {
+                "type": "string",
+                "example": "Jakarta Selatan"
+              },
+              "factoryCountry": {
+                "type": "string",
+                "example": "6058175a003ffcdfc2b74627"
+              },
+              "factoryProvince": {
+                "type": "string",
+                "example": "5ebe59c705c5b0e073a2781b"
+              },
+              "factoryCity": {
+                "type": "string",
+                "example": "5ebe59c7331c83a34baf723e"
+              },
+              "factoryPostalCode": {
+                "type": "string",
+                "example": "24442"
+              },
+              "factoryStreet": {
+                "type": "string",
+                "example": "Jakarta Selatan"
+              },
+              "customerSegments": {
+                "type": "string",
+                "example": "60dd6c134a8b6aca7a6ec113"
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "6054401e89b5cc2d22344757",
+                  "name": "Kevin"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/account/edit/{accountId}": {
+    "post": {
+      "tags": [
+        "account"
+      ],
+      "summary": "edit account",
+      "operationId": "editAccount",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "description": "account id",
+          "type": "string",
+          "default": "600741d79eb2530e9611a51f"
+        },
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for edit account",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "605838e89beca440ecd733e2"
+              },
+              "name": {
+                "type": "string",
+                "example": "Kevin"
+              },
+              "phone": {
+                "type": "string",
+                "example": "0921253674859"
+              },
+              "description": {
+                "type": "string",
+                "example": "PT. ABC"
+              },
+              "annualRevenue": {
+                "type": "number",
+                "example": 20000000
+              },
+              "totalEmployees": {
+                "type": "number",
+                "example": 20
+              },
+              "industry": {
+                "type": "string",
+                "example": "60581da075a0027dc718f606"
+              },
+              "owner": {
+                "type": "string",
+                "example": "bdd485de4a0448f484ce7a54"
+              },
+              "officeCountry": {
+                "type": "string",
+                "example": "6058175a003ffcdfc2b74627"
+              },
+              "officeProvince": {
+                "type": "string",
+                "example": "5ebe59c705c5b0e073a2781b"
+              },
+              "officeCity": {
+                "type": "string",
+                "example": "5ebe59c7331c83a34baf723e"
+              },
+              "officePostalCode": {
+                "type": "string",
+                "example": "24442"
+              },
+              "officeStreet": {
+                "type": "string",
+                "example": "Jakarta Selatan"
+              },
+              "factoryCountry": {
+                "type": "string",
+                "example": "6058175a003ffcdfc2b74627"
+              },
+              "factoryProvince": {
+                "type": "string",
+                "example": "5ebe59c705c5b0e073a2781b"
+              },
+              "factoryCity": {
+                "type": "string",
+                "example": "5ebe59c7331c83a34baf723e"
+              },
+              "factoryPostalCode": {
+                "type": "string",
+                "example": "24442"
+              },
+              "factoryStreet": {
+                "type": "string",
+                "example": "Jakarta Selatan"
+              },
+              "customerSegments": {
+                "type": "string",
+                "example": "60dd6c134a8b6aca7a6ec113"
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "6054401e89b5cc2d22344757",
+                  "name": "Kevin"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/account/delete/{accountId}": {
+    "post": {
+      "tags": [
+        "account"
+      ],
+      "operationId": "deleteAccountById",
+      "summary": "delete account by id",
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "accountId",
+          "in": "path",
+          "description": "account id",
+          "type": "string",
+          "default": "600741d79eb2530e9611a51f"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/account/change-type": {
+    "post": {
+      "tags": [
+        "account"
+      ],
+      "summary": "change type account",
+      "operationId": "changeTypeLead",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for change type",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "605838e89beca440ecd733de"
+              },
+              "accounts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": "5f7befe1a4b9e72fc6541ca0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/account/change-customer-segments": {
+    "post": {
+      "tags": [
+        "account"
+      ],
+      "summary": "change customer segments",
+      "operationId": "changeCustomerSegments",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for change customer segments",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "customerSegments": {
+                "type": "string",
+                "example": "60dd6c134a8b6aca7a6ec118"
+              },
+              "accounts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": "5f7befe1a4b9e72fc6541ca0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  }
+}

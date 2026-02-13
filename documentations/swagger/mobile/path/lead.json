@@ -1,0 +1,944 @@
+{
+  "/v0/lead/list": {
+    "get": {
+      "tags": [
+        "lead"
+      ],
+      "operationId": "leadsList",
+      "summary": "leads list",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "sortBy",
+          "in": "query",
+          "description": "Sort field for search query",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "description": "id of lead status",
+          "type": "string"
+        },
+        {
+          "name": "rating",
+          "in": "query",
+          "description": "id of lead rating",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search by name",
+          "type": "string"
+        },
+        {
+          "name": "owner",
+          "in": "query",
+          "description": "id of lead owner",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "docs": [
+                    {
+                      "_id": "6c6aad39aa8e47019abdb7de",
+                      "name": "Kevin",
+                      "title": "CEO",
+                      "companyName": "PT. Abadi",
+                      "phone": "021902930121",
+                      "email": "kevinchandraam@gmail",
+                      "status": {
+                        "_id": "bdd485de4a0448f484ce7a54",
+                        "name": "New"
+                      },
+                      "rating": {
+                        "_id": "ecf307075d7b4dec838f3c0f",
+                        "name": "Hot"
+                      },
+                      "owner": {
+                        "_id": "ecf307075d7b4dec838f3c0s",
+                        "name": "Chandra"
+                      },
+                      "createdDate": "2021-03-18T01:59:57.925Z",
+                      "updatedDate": "2021-03-18T02:00:13.619Z"
+                    }
+                  ],
+                  "totalDocs": 1,
+                  "limit": 10,
+                  "totalPages": 1,
+                  "page": 1,
+                  "pagingCounter": 1,
+                  "hasPrevPage": false,
+                  "hasNextPage": true,
+                  "prevPage": null,
+                  "nextPage": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/lead/all": {
+    "get": {
+      "tags": [
+        "lead"
+      ],
+      "operationId": "allLead",
+      "summary": "all lead",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "description": "search by lead name",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example":[
+                  {
+                    "_id": "606d35dd692d711ec4cc4796",
+                    "name": "Isni",
+                    "companyName": "PT. Abadi",
+                    "displayName": "Isni - PT. Abadi"
+                  }
+                ]         
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/lead/{leadId}": {
+    "get": {
+      "tags": [
+        "lead"
+      ],
+      "operationId": "getLeadById",
+      "summary": "Get lead by id",
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "leadId",
+          "in": "path",
+          "description": "lead id",
+          "type": "string",
+          "default": "600741d79eb2530e9611a51f"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "bdd485de4a0448f484ce7a54",
+                  "status": {
+                    "_id": "d103ca7853944da6a21653bd",
+                    "name": "New"
+                  },
+                  "name": "Kevin",
+                  "email": "kevin@gmail",
+                  "phone": "0921253674859",
+                  "title": "PT. ABC",
+                  "rating": {
+                    "_id": "ecf307075d7b4dec838f3c0f",
+                    "name": "Hot"
+                  },
+                  "source": {
+                    "_id": "93dd8d0dc28b4359b606cf87",
+                    "name": "Telemarketing"
+                  },
+                  "companyName": "PT. ABC",
+                  "totalEmployees": 20,
+                  "industry": {
+                    "_id": "5eddf6957d5162d057717d89",
+                    "name": "Agriculture"
+                  },
+                  "owner": {
+                    "_id": "5eddf6957d5162d057717d89",
+                    "name": "Kevin"
+                  },
+                  "country": {
+                    "_id": "9e45e196ea1a4639bbb78f0f",
+                    "name": "Indonesia"
+                  },
+                  "province": {
+                    "_id": "62c12b4361c34a1786f98e57",
+                    "name": "DKI Jakarta",
+                    "country": "9e45e196ea1a4639bbb78f0f"
+                  },
+                  "city": {
+                    "_id": "64302f5e3bda4f7397d12393",
+                    "name": "Jakarta Selatan",
+                    "province": "62c12b4361c34a1786f98e57"
+                  },
+                  "postalCode": "1406",
+                  "street": "Jakarta",
+                  "createdDate": "2021-03-18T01:59:57.925Z",
+                  "createdBy": {
+                    "_id": "9e45e196ea1a4639bbb78f0f",
+                    "name": "Kevin"
+                  },
+                  "updatedDate": "2021-03-18T01:59:57.925Z",
+                  "updatedBy": {
+                    "_id": "62c12b4361c34a1786f98e57",
+                    "name": "Kevin"
+                  },
+                  "convertedDate": "2021-03-18T01:59:57.925Z",
+                  "accountName": "PT. ABC",
+                  "contactName": "Kevin",
+                  "opportunityName": "PT. ABC - Kevin"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/lead/create": {
+    "post": {
+      "tags": [
+        "lead"
+      ],
+      "summary": "create lead",
+      "operationId": "createLead",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for create lead",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "example": "605838e89beca440ecd733da"
+              },
+              "name": {
+                "type": "string",
+                "example": "Kevin"
+              },
+              "email": {
+                "type": "string",
+                "example": "kevin@gmail"
+              },
+              "phone": {
+                "type": "string",
+                "example": "0921253674859"
+              },
+              "title": {
+                "type": "string",
+                "example": "PT. ABC"
+              },
+              "companyName": {
+                "type": "string",
+                "example": "PT. ABC"
+              },
+              "totalEmployees": {
+                "type": "number",
+                "example": 20
+              },
+              "rating": {
+                "type": "string",
+                "example": "605838e89beca440ecd733dd"
+              },
+              "source": {
+                "type": "string",
+                "example": "60581ef11abb4503d0ea3967"
+              },
+              "industry": {
+                "type": "string",
+                "example": "60581da075a0027dc718f604"
+              },
+              "owner": {
+                "type": "string",
+                "example": "bdd485de4a0448f484ce7a54"
+              },
+              "country": {
+                "type": "string",
+                "example": "6058175a003ffcdfc2b74627"
+              },
+              "province": {
+                "type": "string",
+                "example": "5ebe59c705c5b0e073a2781b"
+              },
+              "city": {
+                "type": "string",
+                "example": "5ebe59c7331c83a34baf723e"
+              },
+              "postalCode": {
+                "type": "string",
+                "example": "1406"
+              },
+              "street": {
+                "type": "string",
+                "example": "Jakarta"
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "6054401e89b5cc2d22344757",
+                  "name": "Kevin"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/lead/edit/{leadId}": {
+    "post": {
+      "tags": [
+        "lead"
+      ],
+      "summary": "edit lead",
+      "operationId": "editLead",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "leadId",
+          "in": "path",
+          "description": "lead id",
+          "type": "string",
+          "default": "600741d79eb2530e9611a51f"
+        },
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for edit lead",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "example": "605838e89beca440ecd733da"
+              },
+              "name": {
+                "type": "string",
+                "example": "Kevin"
+              },
+              "email": {
+                "type": "string",
+                "example": "kevin@gmail"
+              },
+              "phone": {
+                "type": "string",
+                "example": "0921253674859"
+              },
+              "title": {
+                "type": "string",
+                "example": "PT. ABC"
+              },
+              "companyName": {
+                "type": "string",
+                "example": "PT. ABC"
+              },
+              "totalEmployees": {
+                "type": "number",
+                "example": 20
+              },
+              "rating": {
+                "type": "string",
+                "example": "605838e89beca440ecd733dd"
+              },
+              "source": {
+                "type": "string",
+                "example": "60581ef11abb4503d0ea3967"
+              },
+              "industry": {
+                "type": "string",
+                "example": "60581da075a0027dc718f604"
+              },
+              "owner": {
+                "type": "string",
+                "example": "bdd485de4a0448f484ce7a54"
+              },
+              "country": {
+                "type": "string",
+                "example": "6058175a003ffcdfc2b74627"
+              },
+              "province": {
+                "type": "string",
+                "example": "5ebe59c705c5b0e073a2781b"
+              },
+              "city": {
+                "type": "string",
+                "example": "5ebe59c7331c83a34baf723e"
+              },
+              "postalCode": {
+                "type": "string",
+                "example": "1406"
+              },
+              "street": {
+                "type": "string",
+                "example": "Jakarta"
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "6054401e89b5cc2d22344757",
+                  "name": "Kevin"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/lead/delete-many": {
+    "post": {
+      "tags": [
+        "lead"
+      ],
+      "summary": "delete multiple lead",
+      "operationId": "deleteMultipleLead",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for delete multiple",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "leads": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": "5f7befe1a4b9e72fc6541ca0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/lead/change-status": {
+    "post": {
+      "tags": [
+        "lead"
+      ],
+      "summary": "change status lead",
+      "operationId": "changeStatusLead",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for change status",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "example": "5f7befe1a4b9e72fc6541ca0"
+              },
+              "leads": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": "5f7befe1a4b9e72fc6541ca0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/lead/change-rating": {
+    "post": {
+      "tags": [
+        "lead"
+      ],
+      "summary": "change rating lead",
+      "operationId": "changeRatingLead",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for change rating",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "rating": {
+                "type": "string",
+                "example": "605838e89beca440ecd733de"
+              },
+              "leads": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": "5f7befe1a4b9e72fc6541ca0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/lead/change-owner": {
+    "post": {
+      "tags": [
+        "lead"
+      ],
+      "summary": "change owner lead",
+      "operationId": "changeOwnerLead",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for change owner",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "example": "5f7befe1a4b9e72fc6541ca0"
+              },
+              "leads": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": "5f7befe1a4b9e72fc6541ca0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/lead/convert/{leadId}": {
+    "post": {
+      "tags": [
+        "lead"
+      ],
+      "summary": "convert lead",
+      "operationId": "convertLead",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "leadId",
+          "in": "path",
+          "description": "lead id",
+          "type": "string",
+          "default": "600741d79eb2530e9611a51f"
+        },
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for convert lead",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "accountName": {
+                "type": "string",
+                "example": "PT Abadi Jaya"
+              },
+              "contactName": {
+                "type": "string",
+                "example": "Kevin"
+              },
+              "opportunityName": {
+                "type": "string",
+                "example": "PT Abadi Jaya - Kevin"
+              },
+              "estimationDate": {
+                "type": "string",
+                "example": "2021-04-28"
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "6054401e89b5cc2d22344757"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/lead/status-histories/{leadId}": {
+    "get": {
+      "tags": [
+        "lead"
+      ],
+      "operationId": "statusHistoriesByLeadId",
+      "summary": "Get lead status histories by id",
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "name": "leadId",
+          "in": "path",
+          "description": "lead id",
+          "type": "string",
+          "default": "60617da09f58807b51a68637"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [{
+                  "_id": "60617da09f58807b51a68638",
+                  "lead": "60617da09f58807b51a68637",
+                  "status": {
+                    "_id": "605838e89beca440ecd733da",
+                    "name": "New"
+                  },
+                  "createdDate": "2021-03-18T01:59:57.925Z" 
+                }]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/lead/unqualified": {
+    "post": {
+      "tags": [
+        "lead"
+      ],
+      "summary": "add unqualified reason",
+      "operationId": "addLeadUnqualifiedReason",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for add unqualified reason",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "leadId": {
+                "type": "string",
+                "example": "605838e89beca440ecd733da"
+              },
+              "reason": {
+                "type": "string",
+                "example": "608b5eb76eb46b16da29d807"
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  }
+}

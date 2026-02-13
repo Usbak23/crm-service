@@ -1,0 +1,46 @@
+//FE GROUP BODY
+{
+    {
+        "name": "Jawa",
+        "areas": [
+            "60a23795c4f1a537c1940577",
+            "60a2635b84c50e3dfb1eaead"
+        ],
+        "sectors": [
+            "60a23b936ee59339be28f7b1",
+            "60a23cf63c62bd3a9617904b",
+            "60a2637584c50e3dfb1eaeae",
+            "60a2637e84c50e3dfb1eaeaf"
+        ]
+    }
+}
+
+//BE GROUP SAVED
+{
+    "name": "Jawa",
+    "area": {
+        "allArea": true,
+        "areas": [
+            "60a23795c4f1a537c1940577",
+            "60a2635b84c50e3dfb1eaead"
+        ]
+    },
+    "sector": {
+        "allSector": [
+            {
+                "area": "60a23795c4f1a537c1940577",
+                "allSector": false
+            },
+            {
+                "area": "60a2635b84c50e3dfb1eaead",
+                "allSector": true
+            }
+        ],
+        "sectors": [
+            "60a23b936ee59339be28f7b1",
+            "60a23cf63c62bd3a9617904b",
+            "60a2637584c50e3dfb1eaeae",
+            "60a2637e84c50e3dfb1eaeaf"
+        ]
+    }
+}

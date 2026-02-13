@@ -1,0 +1,1166 @@
+{
+  "/v0/quote/list": {
+    "get": {
+      "tags": ["quote"],
+      "operationId": "quotesList",
+      "summary": "quotes list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "description": "filter by status",
+          "type": "string"
+        },
+        {
+          "name": "owner",
+          "in": "query",
+          "description": "filter by owner",
+          "type": "string"
+        },
+        {
+          "name": "sortBy",
+          "in": "query",
+          "description": "sort by opportunity name",
+          "type": "string",
+          "enum": [
+            "opportunity.name",
+            "-opportunity.name",
+            "number",
+            "-number",
+            "name",
+            "-name",
+            "totalPrice",
+            "-totalPrice"
+          ]
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "docs": [
+                    {
+                      "_id": "610a50934597445936c961e4",
+                      "name": "PT. Majuu - Quote 1",
+                      "opportunity": {
+                        "_id": "60f945e0bee68d0008c2b101",
+                        "name": "PT Maju"
+                      },
+                      "status": {
+                        "_id": "745838e89beca440ecd733d5",
+                        "name": "Presented"
+                      },
+                      "totalPrice": 300000,
+                      "grandTotal": 300000,
+                      "owner": {
+                        "_id": "60de87a36dff1d1187d6080c",
+                        "name": "Azka Farisa"
+                      },
+                      "createdDate": "2021-08-04T08:32:19.578Z",
+                      "updatedDate": "2021-08-04T08:32:19.578Z"
+                    }
+                  ],
+                  "totalDocs": 1,
+                  "limit": 10,
+                  "totalPages": 1,
+                  "page": 1,
+                  "pagingCounter": 1,
+                  "hasPrevPage": false,
+                  "hasNextPage": true,
+                  "prevPage": null,
+                  "nextPage": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/quote/all": {
+    "get": {
+      "tags": ["quote"],
+      "operationId": "quoteList",
+      "summary": "quote list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search",
+          "type": "string"
+        },
+        {
+          "name": "opportunity",
+          "in": "query",
+          "description": "opportunity id",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "description": "filter by status",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "_id": "610a26a7d6e0c7bff1b6e778",
+                    "number": "Q/08/04/2021/0000002",
+                    "name": "PT. Laju Kencang Jaya - Quote 1",
+                    "opportunity": {
+                      "_id": "6109fe95e8f9e10008c3408e",
+                      "name": "Penjualan Spare Parts motor"
+                    },
+                    "totalPrice": 2321999.999651163,
+                    "grandTotal": 2321999.999651163,
+                    "status": {
+                      "_id": "745838e89beca440ecd733d5",
+                      "name": "Presented"
+                    },
+                    "owner": {
+                      "_id": "600a9f7ae60dbb088b6efe20",
+                      "name": "Ikhsan Alfandi"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/quote/{quoteId}": {
+    "get": {
+      "tags": ["quote"],
+      "operationId": "getQuoteById",
+      "summary": "Get quote by id",
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "quoteId",
+          "in": "path",
+          "description": "quote id",
+          "type": "string",
+          "default": "610a5c18699174d762ebd7ee"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "610a5c17699174d762ebd7ed",
+                  "tax": null,
+                  "discount": null,
+                  "discountAmmount": 0,
+                  "totalPrice": 2000000,
+                  "grandTotal": 2000000,
+                  "number": "Q/08/04/2021/0000007",
+                  "opportunity": {
+                    "_id": "6109fd0ddcc5390008ac6517",
+                    "name": "PT INSANI - Aurora",
+                    "account": {
+                      "_id": "6109fd0ddcc5390008ac6515",
+                      "name": "PT INSANI"
+                    }
+                  },
+                  "name": "PT INSANI - Aurora - Quote 1",
+                  "status": {
+                    "_id": "745838e89beca440ecd733d5",
+                    "name": "Presented"
+                  },
+                  "description": "Quote 1 for PT INSANI - Aurora",
+                  "expirationDate": "2022-12-12T00:00:00.000Z",
+                  "contact": {
+                    "_id": "6109fd0ddcc5390008ac6516",
+                    "name": "Aurora"
+                  },
+                  "email": "saleh@fmail.com",
+                  "phone": "081312345678",
+                  "owner": {
+                    "_id": "600a9f7ae60dbb088b6efe20",
+                    "name": "Ikhsan Alfandi"
+                  },
+                  "phonePIC": "081212345678",
+                  "approvedBy": "Aurora",
+                  "phoneApprover": "081112345678",
+                  "officeCountry": {
+                    "_id": "6058175a003ffcdfc2b74627",
+                    "name": "Indonesia"
+                  },
+                  "officeProvince": {
+                    "_id": "5ebe59c705c5b0e073a2781b",
+                    "name": "Riau",
+                    "country": "6058175a003ffcdfc2b74627"
+                  },
+                  "officeCity": {
+                    "_id": "5ebe59c7331c83a34baf723e",
+                    "name": "Kota Langsa",
+                    "province": "5ebe59c749aff052bdd6be24"
+                  },
+                  "officePostalCode": "24442",
+                  "officeStreet": "Jakarta Selatan",
+                  "factoryCountry": {
+                    "_id": "6058175a003ffcdfc2b74627",
+                    "name": "Indonesia"
+                  },
+                  "factoryProvince": {
+                    "_id": "5ebe59c705c5b0e073a2781b",
+                    "name": "Riau",
+                    "country": "6058175a003ffcdfc2b74627"
+                  },
+                  "factoryCity": {
+                    "_id": "5ebe59c7331c83a34baf723e",
+                    "name": "Kota Langsa",
+                    "province": "5ebe59c749aff052bdd6be24"
+                  },
+                  "factoryPostalCode": "24442",
+                  "factoryStreet": "Jakarta Selatan",
+                  "products": [
+                    {
+                      "_id": "610a0f84677b230008afa50a",
+                      "name": "Ivermectine",
+                      "price": 0,
+                      "code": "Cov-01",
+                      "qty": 2,
+                      "salesPrice": 1000000,
+                      "discount": 50,
+                      "totalPrice": 1000000
+                    }
+                  ],
+                  "isSync": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/quote/products/{quoteId}": {
+    "get": {
+      "tags": ["quote"],
+      "operationId": "quotesProductList",
+      "summary": "quotes product list",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "quoteId",
+          "in": "path",
+          "description": "quote id",
+          "type": "string",
+          "default": "610a5c18699174d762ebd7ee"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Page number for search query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "description": "Limit per page for search query",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "description": "search",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "docs": [
+                    {
+                      "_id": "610a5c18699174d762ebd7ee",
+                      "qty": 2,
+                      "salesPrice": 1000000,
+                      "discount": 50,
+                      "totalPrice": 1000000,
+                      "name": "Ivermectine",
+                      "code": "Cov-01",
+                      "description": null,
+                      "price": 1000000
+                    }
+                  ],
+                  "totalDocs": 1,
+                  "limit": 10,
+                  "totalPages": 1,
+                  "page": 1,
+                  "pagingCounter": 1,
+                  "hasPrevPage": false,
+                  "hasNextPage": true,
+                  "prevPage": null,
+                  "nextPage": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/quote/create": {
+    "post": {
+      "tags": ["quote"],
+      "summary": "create quote",
+      "operationId": "createQuote",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for create quote",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "opportunity": {
+                "type": "string",
+                "example": "606bd6ac2fcc5206a4f9f4af"
+              },
+              "name": {
+                "type": "string",
+                "example": "PT. Laju Kencang Jaya - Quote 1"
+              },
+              "status": {
+                "type": "string",
+                "example": "745838e89beca440ecd733d5"
+              },
+              "description": {
+                "type": "string",
+                "example": "Quote 1 for PT. Laju Kencang Jaya"
+              },
+              "expirationDate": {
+                "type": "date",
+                "example": "2022-12-12"
+              },
+              "contact": {
+                "type": "string",
+                "example": "745838e89beca440ecd733d5"
+              },
+              "email": {
+                "type": "string",
+                "example": "saleh@fmail.com"
+              },
+              "phone": {
+                "type": "string",
+                "example": "081312345678"
+              },
+              "tax": {
+                "type": "number",
+                "example": 0
+              },
+              "discount": {
+                "type": "number",
+                "example": 0
+              },
+              "discountPercentage": {
+                "type": "number",
+                "example": 0
+              },
+              "owner": {
+                "type": "string",
+                "example": "600a9f7ae60dbb088b6efe20"
+              },
+              "phonePIC": {
+                "type": "string",
+                "example": "081212345678"
+              },
+              "approvedBy": {
+                "type": "string",
+                "example": "Abdul Saleh"
+              },
+              "phoneApprover": {
+                "type": "string",
+                "example": "081112345678"
+              },
+              "officeCountry": {
+                "type": "string",
+                "example": "6058175a003ffcdfc2b74627"
+              },
+              "officeProvince": {
+                "type": "string",
+                "example": "5ebe59c705c5b0e073a2781b"
+              },
+              "officeCity": {
+                "type": "string",
+                "example": "5ebe59c7331c83a34baf723e"
+              },
+              "officePostalCode": {
+                "type": "string",
+                "example": "24442"
+              },
+              "officeStreet": {
+                "type": "string",
+                "example": "Jakarta Selatan"
+              },
+              "factoryCountry": {
+                "type": "string",
+                "example": "6058175a003ffcdfc2b74627"
+              },
+              "factoryProvince": {
+                "type": "string",
+                "example": "5ebe59c705c5b0e073a2781b"
+              },
+              "factoryCity": {
+                "type": "string",
+                "example": "5ebe59c7331c83a34baf723e"
+              },
+              "factoryPostalCode": {
+                "type": "string",
+                "example": "24442"
+              },
+              "factoryStreet": {
+                "type": "string",
+                "example": "Jakarta Selatan"
+              },
+              "isSync": {
+                "type": "boolean",
+                "example": true
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "6054401e89b5cc2d22344757"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/quote/edit/{quoteId}": {
+    "post": {
+      "tags": ["quote"],
+      "summary": "edit quote",
+      "operationId": "editQuote",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "quoteId",
+          "in": "path",
+          "description": "quote id",
+          "type": "string",
+          "default": "610a5c18699174d762ebd7ee"
+        },
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for edit quote",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "opportunity": {
+                "type": "string",
+                "example": "606bd6ac2fcc5206a4f9f4af"
+              },
+              "name": {
+                "type": "string",
+                "example": "PT. Laju Kencang Jaya - Quote 1"
+              },
+              "status": {
+                "type": "string",
+                "example": "745838e89beca440ecd733d5"
+              },
+              "description": {
+                "type": "string",
+                "example": "Quote 1 for PT. Laju Kencang Jaya"
+              },
+              "expirationDate": {
+                "type": "date",
+                "example": "2022-12-12"
+              },
+              "contact": {
+                "type": "string",
+                "example": "745838e89beca440ecd733d5"
+              },
+              "email": {
+                "type": "string",
+                "example": "saleh@fmail.com"
+              },
+              "phone": {
+                "type": "string",
+                "example": "081312345678"
+              },
+              "tax": {
+                "type": "number",
+                "example": 0
+              },
+              "discount": {
+                "type": "number",
+                "example": 0
+              },
+              "discountPercentage": {
+                "type": "number",
+                "example": 0
+              },
+              "owner": {
+                "type": "string",
+                "example": "600a9f7ae60dbb088b6efe20"
+              },
+              "phonePIC": {
+                "type": "string",
+                "example": "081212345678"
+              },
+              "approvedBy": {
+                "type": "string",
+                "example": "Abdul Saleh"
+              },
+              "phoneApprover": {
+                "type": "string",
+                "example": "081112345678"
+              },
+              "officeCountry": {
+                "type": "string",
+                "example": "6058175a003ffcdfc2b74627"
+              },
+              "officeProvince": {
+                "type": "string",
+                "example": "5ebe59c705c5b0e073a2781b"
+              },
+              "officeCity": {
+                "type": "string",
+                "example": "5ebe59c7331c83a34baf723e"
+              },
+              "officePostalCode": {
+                "type": "string",
+                "example": "24442"
+              },
+              "officeStreet": {
+                "type": "string",
+                "example": "Jakarta Selatan"
+              },
+              "factoryCountry": {
+                "type": "string",
+                "example": "6058175a003ffcdfc2b74627"
+              },
+              "factoryProvince": {
+                "type": "string",
+                "example": "5ebe59c705c5b0e073a2781b"
+              },
+              "factoryCity": {
+                "type": "string",
+                "example": "5ebe59c7331c83a34baf723e"
+              },
+              "factoryPostalCode": {
+                "type": "string",
+                "example": "24442"
+              },
+              "factoryStreet": {
+                "type": "string",
+                "example": "Jakarta Selatan"
+              },
+              "isSync": {
+                "type": "boolean",
+                "example": true
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "6054401e89b5cc2d22344757"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/quote/delete/{quoteId}": {
+    "post": {
+      "tags": ["quote"],
+      "operationId": "deleteQuoteById",
+      "summary": "delete quote by id",
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "quoteId",
+          "in": "path",
+          "description": "quote id",
+          "type": "string",
+          "default": "600741d79eb2530e9611a51f"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/quote/manage-products/{quoteId}": {
+    "post": {
+      "tags": ["quote"],
+      "summary": "manage quote product",
+      "operationId": "manageQuoteProduct",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "quoteId",
+          "in": "path",
+          "description": "quote id",
+          "type": "string",
+          "default": "608fb04d7eecfa2b5ccfaaa7"
+        },
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for manage quote product",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "products": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "example": {
+                    "_id": "606bd6ac2fcc5206a4f9f4af",
+                    "qty": 2,
+                    "salesPrice": 400000000,
+                    "discount": 10
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "6054401e89b5cc2d22344757"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/quote/change-status": {
+    "post": {
+      "tags": ["quote"],
+      "summary": "change status quote",
+      "operationId": "changeRatingLead",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for change status",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "example": "605838e89beca440ecd733de"
+              },
+              "quotes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": "5f7befe1a4b9e72fc6541ca0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/quote/change-owner": {
+    "post": {
+      "tags": ["quote"],
+      "summary": "change owner quote",
+      "operationId": "changeOwnerLead",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for change owner",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "example": "5f7befe1a4b9e72fc6541ca0"
+              },
+              "quotes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "example": "5f7befe1a4b9e72fc6541ca0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/quote/download/{quoteId}": {
+    "post": {
+      "tags": ["quote"],
+      "operationId": "downloadQuote",
+      "summary": "download quote",
+      "produces": ["application/pdf"],
+      "parameters": [
+        {
+          "name": "quoteId",
+          "in": "path",
+          "description": "quote id",
+          "type": "string",
+          "default": "610a5c18699174d762ebd7ee"
+        },
+        {
+          "name": "additionalInfo",
+          "in": "body",
+          "description": "additional info",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "additionalInfo": {
+                "type": "array",
+                "example": [
+                  {
+                    "title": "value of title 1",
+                    "sub": [
+                      { "subtitle": "value of subtitle1.1" },
+                      {
+                        "subtitle": "value of subtitle1.2",
+                        "desc": [
+                          "value of subtitledesc1.2.1",
+                          "value of subtitledesc1.2.2",
+                          "value of subtitledesc1.2.2"
+                        ]
+                      },
+                      { "subtitle": "value of subtitle1.3" }
+                    ]
+                  },
+                  {
+                    "title": "value of title 2",
+                    "sub": [
+                      { "subtitle": "value of subtitle2.1" },
+                      {
+                        "subtitle": "value of subtitle2.2"
+                      },
+                      {
+                        "subtitle": "value of subtitle2.3",
+                        "desc": [
+                          "value of subtitledesc2.3.1",
+                          "value of subtitledesc2.3.2",
+                          "value of subtitledesc2.3.3"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "title": "value of title 3",
+                    "sub": [
+                      {
+                        "subtitle": "value of subtitle3.1",
+                        "desc": [
+                          "value of subtitledesc3.1.1",
+                          "value of subtitledesc3.1.2",
+                          "value of subtitledesc3.1.3"
+                        ]
+                      },
+                      {
+                        "subtitle": "value of subtitle3.2"
+                      },
+                      { "subtitle": "value of subtitle3.3" }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/quote/sync": {
+    "post": {
+      "tags": ["quote"],
+      "summary": "sync quote",
+      "operationId": "syncQuote",
+      "consumes": ["application/json"],
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "body",
+          "description": "Request body for edit quote",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "_id": {
+                "type": "string",
+                "example": "606bd6ac2fcc5206a4f9f4af"
+              },
+              "isSync": {
+                "type": "boolean",
+                "example": true
+              }
+            }
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": {
+                  "_id": "6054401e89b5cc2d22344757"
+                }
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  },
+  "/v0/quote/additional-info/{quoteId}": {
+    "get": {
+      "tags": ["quote"],
+      "operationId": "getQuoteAdditionalInfo",
+      "summary": "get quote additional info",
+      "produces": ["application/json"],
+      "parameters": [
+        {
+          "name": "quoteId",
+          "in": "path",
+          "description": "quote id",
+          "type": "string",
+          "default": "6114b8d74177c70008f3d320"
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "example": "ok"
+              },
+              "code": {
+                "example": "200"
+              },
+              "response": {
+                "example": [
+                  {
+                    "title": "value of title 1",
+                    "sub": [
+                      { "subtitle": "value of subtitle1.1" },
+                      {
+                        "subtitle": "value of subtitle1.2",
+                        "desc": [
+                          "value of subtitledesc1.2.1",
+                          "value of subtitledesc1.2.2",
+                          "value of subtitledesc1.2.2"
+                        ]
+                      },
+                      { "subtitle": "value of subtitle1.3" }
+                    ]
+                  },
+                  {
+                    "title": "value of title 2",
+                    "sub": [
+                      { "subtitle": "value of subtitle2.1" },
+                      {
+                        "subtitle": "value of subtitle2.2"
+                      },
+                      {
+                        "subtitle": "value of subtitle2.3",
+                        "desc": [
+                          "value of subtitledesc2.3.1",
+                          "value of subtitledesc2.3.2",
+                          "value of subtitledesc2.3.3"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "title": "value of title 3",
+                    "sub": [
+                      {
+                        "subtitle": "value of subtitle3.1",
+                        "desc": [
+                          "value of subtitledesc3.1.1",
+                          "value of subtitledesc3.1.2",
+                          "value of subtitledesc3.1.3"
+                        ]
+                      },
+                      {
+                        "subtitle": "value of subtitle3.2"
+                      },
+                      { "subtitle": "value of subtitle3.3" }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "security": [
+        {
+          "authtoken": []
+        }
+      ]
+    }
+  }
+}

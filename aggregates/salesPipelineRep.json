@@ -1,0 +1,163 @@
+[
+  {
+    "$lookup": {
+      "from": "opportunity_stages",
+      "localField": "stage",
+      "foreignField": "_id",
+      "as": "lookup_stages"
+    }
+  },
+  {
+    "$lookup": {
+      "from": "accounts",
+      "localField": "account",
+      "foreignField": "_id",
+      "as": "account"
+    }
+  },
+  {
+    "$unwind": {
+      "path": "$lookup_stages",
+      "preserveNullAndEmptyArrays": true
+    }
+  },
+  {
+    "$unwind": {
+      "path": "$account",
+      "preserveNullAndEmptyArrays": true
+    }
+  },
+  {
+    "$project": {
+      "_id": 1,
+      "name": 1,
+      "stage": {
+        "_id": "$lookup_stages._id",
+        "name": "$lookup_stages.name"
+      },
+      "closedDate": {
+        "$ifNull": [
+          "$closingDate",
+          "$estimationDate"
+        ]
+      },
+      "account": {
+        "_id": 1,
+        "name": 1
+      },
+      "revenue": {
+        "$cond": [
+          {
+            "$eq": [
+              "$actualRevenue",
+              0
+            ]
+          },
+          "$estimatedRevenue",
+          "$actualRevenue"
+        ]
+      },
+      "owner": 1,
+      "organization": 1,
+      "closeStatus": 1
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "owner": "$owner",
+        "organization": "$organization",
+        "stage_id": {
+          "$ifNull": [
+            "$stage._id",
+            null
+          ]
+        },
+        "stage_name": {
+          "$ifNull": [
+            "$stage.name",
+            "unknown"
+          ]
+        },
+        "year": {
+          "$year": "$closedDate"
+        },
+        "month": {
+          "$month": "$closedDate"
+        }
+      },
+      "stages": {
+        "$push": {
+          "_id": "$_id",
+          "revenue": "$revenue",
+          "name": "$name"
+        }
+      },
+      "totalOpportunity": {
+        "$sum": 1
+      },
+      "totalRevenue": {
+        "$sum": "$revenue"
+      },
+      "opportunities": {
+        "$push": {
+          "_id": "$_id",
+          "name": "$name",
+          "account": "$account",
+          "closedDate": "$closedDate",
+          "revenue": "$revenue"
+        }
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "owner": "$_id.owner",
+        "organization": "$_id.organization",
+        "year": "$_id.year",
+        "month": "$_id.month"
+      },
+      "stages": {
+        "$push": {
+          "stage": {
+            "_id": "$_id.stage_id",
+            "name": "$_id.stage_name"
+          },
+          "totalOpportunity": {
+            "$sum": "$totalOpportunity"
+          },
+          "totalRevenue": {
+            "$sum": "$totalRevenue"
+          },
+          "opportunities": "$opportunities"
+        }
+      },
+      "totalOpportunity": {
+        "$sum": "$totalOpportunity"
+      },
+      "totalRevenue": {
+        "$sum": "$totalRevenue"
+      }
+    }
+  },
+  {
+    "$match": {
+      "totalRevenue": {
+        "$gt": 0
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "owner": "$_id.owner",
+      "organization": "$_id.organization",
+      "year": "$_id.year",
+      "month": "$_id.month",
+      "stages": 1,
+      "totalOpportunity": 1,
+      "totalRevenue": 1
+    }
+  }
+]

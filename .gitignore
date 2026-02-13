@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment & Config
+.env
+.env.*
+!.env.example
+config/
+
+# Uploads & Logs
+uploads/
+logs/
+*.log
+
+# Build & Deploy
+.serverless/
+dist/
+build/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Testing
+coverage/
+.nyc_output/
+
+# Temporary & Development
+mockfiles/
+rest.http
+*.tmp
+.cache/
+
+# Lock files (using yarn)
+package-lock.json
+yarn.lock

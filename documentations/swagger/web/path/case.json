@@ -1,0 +1,740 @@
+{
+    "/v0/case/list": {
+        "get": {
+            "tags": [
+                "case"
+            ],
+            "operationId": "caseList",
+            "summary": "case list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "page",
+                    "in": "query",
+                    "description": "Page number for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "limit",
+                    "in": "query",
+                    "description": "Limit per page for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "sortBy",
+                    "in": "query",
+                    "description": "Sort field for search query",
+                    "type": "string",
+                    "enum": ["priority", "-priority", "account", "-account"]
+                },
+                {
+                    "name": "search",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                },
+                {
+                    "name": "status",
+                    "in": "query",
+                    "description": "id of status",
+                    "type": "string"
+                },
+                {
+                    "name": "origin",
+                    "in": "query",
+                    "description": "id of origin",
+                    "type": "string"
+                },
+                {
+                    "name": "priority",
+                    "in": "query",
+                    "description": "id of priority",
+                    "type": "string"
+                },
+                {
+                  "name": "owner",
+                  "in": "query",
+                  "description": "id of lead owner",
+                  "type": "string"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                "docs": [
+                                    {
+                                        "_id": "606ebbb5a6134432503599e0",
+                                        "number" : "0621-0000001",
+                                        "contact": {
+                                          "_id": "606c1b07d830542fb058effc",
+                                          "name": "Isni"
+                                        },
+                                        "owner": {
+                                          "_id": "5ee353415be9025ee0f1db45",
+                                          "name": "Meghan"
+                                        },
+                                        "status": {
+                                          "_id": "90581ef11abb4503d0ea3972",
+                                          "name": "Working"
+                                        },
+                                        "priority": {
+                                          "_id": "90581ef11abb4503d0ea3953",
+                                          "name": "High"
+                                        },
+                                        "subject": "Ini adalah Subjectnya",
+                                        "description": "Deskripsi Disini",
+                                        "createdDate": "2021-04-08T08:15:49.287Z"
+                                    },
+                                    {
+                                        "_id": "60750c6a55d61e05ec281a55",
+                                        "number" : "0621-0000001",
+                                        "contact": {
+                                          "_id": "6075012e4a0dfe0d7c29a13b",
+                                          "name": "George"
+                                        },
+                                        "owner": {
+                                          "_id": "5ee353415be9025ee0f1db45",
+                                          "name": "Meghan"
+                                        },
+                                        "status": {
+                                          "_id": "90581ef11abb4503d0ea3973",
+                                          "name": "On Hold"
+                                        },
+                                        "priority": {
+                                          "_id": "90581ef11abb4503d0ea3951",
+                                          "name": "Low"
+                                        },
+                                        "subject": "a",
+                                        "description": "",
+                                        "createdDate": "2021-04-13T03:13:46.785Z"
+                                    },
+                                    {
+                                        "_id": "608fa8f64c108d0b1888a5b2",
+                                        "number" : "0621-0000001",
+                                        "contact": {
+                                          "_id": "606c1b07d830542fb058effc",
+                                          "name": "Isni"
+                                        },
+                                        "owner": {
+                                          "_id": "60753d13b5f0c1136c429082",
+                                          "name": "Eko Setyo Yuliatno"
+                                        },
+                                        "status": {
+                                          "_id": "90581ef11abb4503d0ea3973",
+                                          "name": "On Hold"
+                                        },
+                                        "priority": {
+                                          "_id": "90581ef11abb4503d0ea3953",
+                                          "name": "High"
+                                        },
+                                        "subject": "Ini adalah Subjectnya",
+                                        "description": null,
+                                        "createdDate": "2021-05-03T07:40:38.767Z"
+                                    }
+                                   
+                                ],
+                                "totalDocs": 1,
+                                "limit": 10,
+                                "totalPages": 1,
+                                "page": 1,
+                                "pagingCounter": 1,
+                                "hasPrevPage": false,
+                                "hasNextPage": true,
+                                "prevPage": null,
+                                "nextPage": 1
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/case/all": {
+        "get": {
+            "tags": [
+                "case"
+            ],
+            "operationId": "allCase",
+            "summary": "all cases",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                "name": "account",
+                "in": "query",
+                "description": "id of account",
+                "type": "string"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": [
+                                    {
+                                        "_id": "606ebbb5a6134432503599e0",
+                                        "contact": {
+                                            "_id": "606c1b07d830542fb058effc",
+                                            "name": "Isni"
+                                        },
+                                        "owner": {
+                                            "_id": "5ee353415be9025ee0f1db45",
+                                            "name": "Meghan"
+                                        },
+                                        "status": {
+                                            "_id": "90581ef11abb4503d0ea3971",
+                                            "name": "New, Working"
+                                        },
+                                        "priority": {
+                                            "_id": "90581ef11abb4503d0ea3953",
+                                            "name": "High"
+                                        },
+                                        "subject": "Ini adalah Subject",
+                                        "description": "Deskripsi Disini",
+                                        "createdDate": "2021-04-08T08:15:49.287Z"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/case/{caseId}": {
+        "get": {
+            "tags": [
+                "case"
+            ],
+            "operationId": "getCaseById",
+            "summary": "Get case by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "caseId",
+                    "in": "path",
+                    "description": "case id",
+                    "type": "string",
+                    "default": "606096e1c3161512ffcd37a6"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "bdd485de4a0448f484ce7a54",
+                                    "account": {
+                                        "_id": "d103ca7853944da6a21653bd",
+                                        "name": "kevin"
+                                    },
+                                    "contact": {
+                                        "_id": "606c1b07d830542fb058effc",
+                                        "name": "Isni"
+                                    },
+                                    "owner": {
+                                        "_id": "5eddf6957d5162d057717d89",
+                                        "name": "Isni"
+                                    },
+                                    "status": {
+                                        "_id": "90581ef11abb4503d0ea3971",
+                                        "name": "New, Working"
+                                    },
+                                    "origin": {
+                                        "_id": "90581ef11abb4503d0ea3922",
+                                        "name": "Email"
+                                    },
+                                    "priority": {
+                                        "_id": "90581ef11abb4503d0ea3951",
+                                        "name": "Low"
+                                    },
+                                    "type": {
+                                        "_id": "90581ef11abb4503d0ea3981",
+                                        "name": "Questions"
+                                    },
+                                    "reason": {
+                                        "_id": "90581ef11abb4503d0ea3961",
+                                        "name": "No Problem"
+                                    },
+                                    "subject": "Subject",
+                                    "description": "Description",
+                                    "createdDate": "2021-03-18T01:59:57.925Z"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/case/create": {
+        "post": {
+            "tags": [
+                "case"
+            ],
+            "summary": "create case",
+            "operationId": "createCase",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for create case",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "account": {
+                                "type": "string",
+                                "example": "606bd6ac2fcc5206a4f9f4af"
+                            },
+                            "contact": {
+                                "type": "string",
+                                "example": "606c1b07d830542fb058effc"
+                            },
+                            "owner": {
+                                "type": "string",
+                                "example": "5ee353415be9025ee0f1db45"
+                            },
+                            "status": {
+                                "type": "string",
+                                "example": "90581ef11abb4503d0ea3971"
+                            },
+                            "origin": {
+                                "type": "string",
+                                "example": "90581ef11abb4503d0ea3933"
+                            },
+                            "priority": {
+                                "type": "string",
+                                "example": "90581ef11abb4503d0ea3953"
+                            },
+                            "type": {
+                                "type": "string",
+                                "example": "90581ef11abb4503d0ea3981"
+                            },
+                            "reason": {
+                                "type": "string",
+                                "example": "90581ef11abb4503d0ea3961"
+                            },
+                            "subject": {
+                                "type": "string",
+                                "example": "Ini adalah Subject"
+                            },
+                            "description": {
+                                "type": "string",
+                                "example": "Deskripsi Disini"
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "6054401e89b5cc2d22344757"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/case/edit/{caseId}": {
+        "post": {
+            "tags": [
+                "case"
+            ],
+            "summary": "edit case",
+            "operationId": "editCase",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "caseId",
+                    "in": "path",
+                    "description": "case id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                },
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for edit case",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "account": {
+                                "type": "string",
+                                "example": "606bd6ac2fcc5206a4f9f4af"
+                            },
+                            "contact": {
+                                "type": "string",
+                                "example": "606c1b07d830542fb058effc"
+                            },
+                            "owner": {
+                                "type": "string",
+                                "example": "5ee353415be9025ee0f1db45"
+                            },
+                            "status": {
+                                "type": "string",
+                                "example": "90581ef11abb4503d0ea3971"
+                            },
+                            "origin": {
+                                "type": "string",
+                                "example": "90581ef11abb4503d0ea3933"
+                            },
+                            "priority": {
+                                "type": "string",
+                                "example": "90581ef11abb4503d0ea3953"
+                            },
+                            "type": {
+                                "type": "string",
+                                "example": "90581ef11abb4503d0ea3981"
+                            },
+                            "reason": {
+                                "type": "string",
+                                "example": "90581ef11abb4503d0ea3961"
+                            },
+                            "subject": {
+                                "type": "string",
+                                "example": "Ini adalah Subject"
+                            },
+                            "description": {
+                                "type": "string",
+                                "example": "Deskripsi Disini"
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "6054401e89b5cc2d22344757",
+                                    "name": "Kevin"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/case/delete/{caseId}": {
+        "post": {
+            "tags": [
+                "case"
+            ],
+            "operationId": "deleteCaseById",
+            "summary": "delete case by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "caseId",
+                    "in": "path",
+                    "description": "case id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/case/change-status": {
+        "post": {
+            "tags": [
+                "case"
+            ],
+            "summary": "change status case",
+            "operationId": "changeStatusCase",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for change status",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "type": "string",
+                                "example": "5f7befe1a4b9e72fc6541ca0"
+                            },
+                            "cases": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "example": "5f7befe1a4b9e72fc6541ca0"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/case/change-owner": {
+        "post": {
+            "tags": [
+                "case"
+            ],
+            "summary": "change owner case",
+            "operationId": "changeOwnerCase",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for change owner",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "owner": {
+                                "type": "string",
+                                "example": "5f7befe1a4b9e72fc6541ca0"
+                            },
+                            "cases": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "example": "5f7befe1a4b9e72fc6541ca0"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/case/delete-many": {
+        "post": {
+          "tags": [
+            "case"
+          ],
+          "summary": "delete multiple case",
+          "operationId": "deleteMultipleCase",
+          "consumes": [
+            "application/json"
+          ],
+          "produces": [
+            "application/json"
+          ],
+          "parameters": [
+            {
+              "in": "body",
+              "name": "body",
+              "description": "Request body for delete multiple case",
+              "required": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "cases": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "example": "606ffef57749153028521f31"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful operation",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "example": "ok"
+                  },
+                  "code": {
+                    "example": "200"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "authtoken": []
+            }
+          ]
+        }
+    }
+}

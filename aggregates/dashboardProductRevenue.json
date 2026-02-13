@@ -1,0 +1,139 @@
+[
+  {
+    "$unwind": {
+      "path": "$products",
+      "preserveNullAndEmptyArrays": true
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "year": "$year",
+        "organization": "$organization"
+      },
+      "totalRevenue": {
+        "$sum": "$products.totalRevenue"
+      },
+      "products": {
+        "$push": {
+          "totalRevenue": {
+            "$sum": "$products.totalRevenue"
+          },
+          "product": "$products.product"
+        }
+      }
+    }
+  },
+  {
+    "$unwind": {
+      "path": "$products",
+      "preserveNullAndEmptyArrays": true
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "products": "$products.product",
+        "year": "$_id.year",
+        "organization": "$_id.organization"
+      },
+      "totalRevenue": {
+        "$sum": "$products.totalRevenue"
+      },
+      "products": {
+        "$push": {
+          "totalRevenue": {
+            "$sum": "$products.totalRevenue"
+          },
+          "product": "$products.product"
+        }
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "year": "$_id.year",
+        "organization": "$_id.organization"
+      },
+      "totalRevenue": {
+        "$sum": "$totalRevenue"
+      },
+      "products": {
+        "$push": {
+          "product": "$_id.products",
+          "totalRevenue": {
+            "$sum": "$products.totalRevenue"
+          }
+        }
+      }
+    }
+  },
+  {
+    "$unwind": {
+      "path": "$products",
+      "preserveNullAndEmptyArrays": true
+    }
+  },
+  {
+    "$sort": {
+      "products.totalRevenue": -1
+    }
+  },
+  {
+    "$group": {
+      "_id": "$_id",
+      "totalRevenue": {
+        "$first": "$totalRevenue"
+      },
+      "products": {
+        "$push": "$products"
+      }
+    }
+  },
+  {
+    "$project": {
+      "totalRevenue": 1,
+      "products": {
+        "$slice": [
+          "$products",
+          5
+        ]
+      }
+    }
+  },
+  {
+    "$project": {
+      "topProductRevenue": {
+        "$sum": "$products.totalRevenue"
+      },
+      "totalRevenue": 1,
+      "year": "$_id.year",
+      "organization": "$_id.organization",
+      "_id": 0,
+      "products": {
+        "$map": {
+          "input": "$products",
+          "as": "products",
+          "in": {
+            "product": "$$products.product",
+            "totalRevenue": "$$products.totalRevenue",
+            "percentage": {
+                "$multiply": [
+                  {
+                    "$divide": [
+                      "$$products.totalRevenue",
+                      {
+                        "$sum": "$products.totalRevenue"
+                      }
+                    ]
+                  },
+                  100
+                ]
+            }
+          }
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "Arvis CRM Server API Documentation for Mobile.",
+    "version": "0.0.1",
+    "title": "Arvis CRM Server"
+  },
+  "host": "www.arvis-staging.online",
+  "basePath": "/api/crm-server/mobile",
+
+  "tags": [
+    {
+      "name": "master",
+      "description": "list of master API"
+    },
+    {
+      "name": "lead master",
+      "description": "list of lead master API"
+    },
+    {
+      "name": "lead",
+      "description": "list of lead API"
+    },
+    {
+      "name": "account",
+      "description": "list of account API"
+    },
+    {
+      "name": "contact",
+      "description": "list of contact API"
+    },
+    {
+      "name": "opportunity",
+      "description": "list of opportunity API"
+    },
+    {
+      "name": "task",
+      "description": "list of task API"
+    }
+  ],
+
+  "schemes": [
+    "https"
+  ],
+
+  "securityDefinitions": {
+    "authtoken": {
+      "type": "apiKey",
+      "name": "authorization",
+      "in": "header"
+    }
+  }
+}

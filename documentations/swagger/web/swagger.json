@@ -1,0 +1,55 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "Arvis CRM Server API Documentation for Web.",
+    "version": "0.0.1",
+    "title": "Arvis CRM Server"
+  },
+  "host": "localhost:5002",
+  "basePath": "/api/crm-server/web",
+
+  "tags": [
+    {
+      "name": "master",
+      "description": "list of master API"
+    },
+    {
+      "name": "lead master",
+      "description": "list of lead master API"
+    },
+    {
+      "name": "lead",
+      "description": "list of lead API"
+    },
+    {
+      "name": "account",
+      "description": "list of account API"
+    },
+    {
+      "name": "contact",
+      "description": "list of contact API"
+    },
+    {
+      "name": "opportunity",
+      "description": "list of opportunity API"
+    },
+    {
+      "name": "task",
+      "description": "list of task API"
+    },
+    {
+      "name": "product",
+      "description": "list of product API"
+    }
+  ],
+
+  "schemes": ["http"],
+
+  "securityDefinitions": {
+    "authtoken": {
+      "type": "apiKey",
+      "name": "authorization",
+      "in": "header"
+    }
+  }
+}

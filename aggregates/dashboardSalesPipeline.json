@@ -1,0 +1,74 @@
+[
+  {
+    "$match": {
+      "isDeleted": false
+    }
+  },
+  {
+    "$project": {
+      "revenue": {
+        "$cond": [
+          {
+            "$eq": ["$actualRevenue", 0]
+          },
+          "$estimatedRevenue",
+          "$actualRevenue"
+        ]
+      },
+      "estimationDate": 1,
+      "organization": 1,
+      "stage": 1,
+      "year": {
+        "$year": "$estimationDate"
+      },
+      "month": {
+        "$month": "$estimationDate"
+      }
+    }
+  },
+  {
+    "$lookup": {
+      "from": "opportunity_stages",
+      "localField": "stage",
+      "foreignField": "_id",
+      "as": "stage"
+    }
+  },
+  {
+    "$unwind": {
+      "path": "$stage",
+      "preserveNullAndEmptyArrays": true
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "stage": "$stage",
+        "organization": "$organization",
+        "year": "$year",
+        "month": "$month"
+      },
+      "totalOpportunity": {
+        "$sum": 1
+      },
+      "totalRevenue": {
+        "$sum": "$revenue"
+      },
+      "stage": {
+        "$first": "$stage"
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "totalOpportunity": 1,
+      "totalRevenue": 1,
+      "stage._id": "$stage._id",
+      "stage.name": "$stage.name",
+      "year": "$_id.year",
+      "month": "$_id.month",
+      "organization": "$_id.organization"
+    }
+  }
+]

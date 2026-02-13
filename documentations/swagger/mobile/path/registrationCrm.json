@@ -1,0 +1,156 @@
+{
+    "/v0/registration-crm/onboarding": {
+        "post": {
+            "tags": [
+                "registration crm"
+            ],
+            "summary": "update onboarding user",
+            "operationId": "updateOnboardingUser",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/registration-crm/confirm": {
+        "post": {
+            "tags": [
+                "registration crm"
+            ],
+            "summary": "confirm invitation user",
+            "operationId": "confirmInvitationUser",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "body",
+                    "in": "body",
+                    "description": "Request body for confirm",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "organizationId": {
+                                "type": "string",
+                                "example": "6077e84bb8fc1f1ec801506b"
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/registration-crm/free-trial": {
+        "post": {
+            "tags": [
+                "registration crm"
+            ],
+            "summary": "free trial user",
+            "operationId": "freeTrialUser",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                  "in": "body",
+                  "name": "body",
+                  "description": "request body for free trial registration crm",
+                  "required": true,
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "jobTitle": {
+                        "type": "string",
+                        "example": "CEO"
+                      },
+                      "companyName": {
+                        "type": "string",
+                        "example": "Pt Maju Jaya"
+                      },
+                      "totalEmployee": {
+                        "type": "number",
+                        "example": 2
+                      },
+                      "phoneNumber": {
+                        "type": "string",
+                        "example": "085231853334"
+                      }
+                    }
+                  }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    }
+}

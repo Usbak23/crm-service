@@ -1,0 +1,27 @@
+[
+  {
+     "$unwind":{
+        "path":"$opportunities",
+        "preserveNullAndEmptyArrays":true
+     }
+  },
+  {
+     "$project":{
+        "_id":0,
+        "name":1,
+        "owner":"$opportunities.owner.name",
+        "totalRevenue":"$totalRevenue",
+        "totalOpportunity":"$totalOpportunity",
+        "type":"$opportunities.opportunityType.name",
+        "opportunityName":"$opportunities.name",
+        "accountName":"$opportunities.account.name",
+        "estimationDate":{
+           "$dateToString":{
+              "format":"%Y-%m-%d",
+              "date":"$opportunities.estimationDate"
+           }
+        },
+        "revenue":"$opportunities.revenue"
+     }
+  }
+]

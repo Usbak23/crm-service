@@ -1,0 +1,1553 @@
+{
+    "/v0/product-category/list": {
+        "get": {
+            "tags": [
+                "product"
+            ],
+            "operationId": "productsCategoryList",
+            "summary": "product categories list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "page",
+                    "in": "query",
+                    "description": "Page number for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "limit",
+                    "in": "query",
+                    "description": "Limit per page for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "sortBy",
+                    "in": "query",
+                    "description": "Sort field for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "search",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                },
+                {
+                    "name": "createdBy",
+                    "in": "query",
+                    "description": "filter by createdBy ID",
+                    "type": "string"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "docs": [{
+                                        "_id" : "6077e84bb8fc1f1ec801506b",
+                                        "name" : "Mesin",
+                                        "description" : "Deskripsi Mesin",
+                                        "createdBy": {
+                                            "_id": "60753d13b5f0c1136c429082",
+                                            "name": "Kevin"
+                                            }
+                                    },{
+                                        "_id" : "6077e84bb8fc1f1ec801506b",
+                                        "name" : "Buah",
+                                        "description" : "Deskripsi Buah",
+                                        "createdBy": {
+                                            "_id": "60753d13b5f0c1136c429082",
+                                            "name": "Kevin"
+                                            }
+                                    }],
+                                    "totalDocs": 1,
+                                    "limit": 10,
+                                    "totalPages": 1,
+                                    "page": 1,
+                                    "pagingCounter": 1,
+                                    "hasPrevPage": false,
+                                    "hasNextPage": true,
+                                    "prevPage": null,
+                                    "nextPage": 1
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product-category/all": {
+        "get": {
+            "tags": [
+                "product"
+            ],
+            "operationId": "allProductCategory",
+            "summary": "all product categories",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "search",
+                    "in": "query",
+                    "description": "search by",
+                    "type": "string"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": [{
+                                    "_id" : "6077e84bb8fc1f1ec801506b",
+                                    "name" : "Mesin",
+                                    "description" : "Deskripsi Mesin",
+                                    "createdBy": {
+                                        "_id": "60753d13b5f0c1136c429082",
+                                        "name": "Kevin"
+                                    }
+                                }]
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product-category/{productCategoryId}": {
+        "get": {
+            "tags": [
+                "product"
+            ],
+            "operationId": "getProductCategoryById",
+            "summary": "Get product category by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "productCategoryId",
+                    "in": "path",
+                    "description": "product category id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id" : "6077e84bb8fc1f1ec801506b",
+                                    "name" : "Mesin",
+                                    "description" : "Deskripsi Mesin",
+                                    "subCategories": [
+                                        {
+                                          "_id": "6078fcec4707ab23687a3465",
+                                          "name": "Low Horse Power",
+                                          "description": "High Horse Power"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product-category/create": {
+        "post": {
+            "tags": [
+                "product"
+            ],
+            "summary": "create product category",
+            "operationId": "createProductCategory",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for create product category",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "name" : {
+                                "type" : "string",
+                                "example" : "Mesin"
+                            },
+                            "description" : {
+                                "type" : "string",
+                                "example" : "Deskripsi Mesin"
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "6054401e89b5cc2d22344757"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product-category/edit/{productCategoryId}": {
+        "post": {
+            "tags": [
+                "product"
+            ],
+            "summary": "edit product category",
+            "operationId": "editProductCategory",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "productCategoryId",
+                    "in": "path",
+                    "description": "product category id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                },
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for edit product category",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "name" : {
+                                "type" : "string",
+                                "example" : "Makanan"
+                            },
+                            "description" : {
+                                "type" : "string",
+                                "example" : "Deskripsi Makanan"
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "6054401e89b5cc2d22344757"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product-category/delete/{productCategoryId}": {
+        "post": {
+            "tags": [
+                "product"
+            ],
+            "operationId": "deleteProductCategoryById",
+            "summary": "delete product category by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "productCategoryId",
+                    "in": "path",
+                    "description": "product category id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product-category/delete-many": {
+        "post": {
+            "tags": [
+                "product"
+            ],
+            "operationId": "deleteProductCategories",
+            "summary": "delete product categories",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                  "in": "body",
+                  "name": "body",
+                  "description": "Request body for delete multiple",
+                  "required": true,
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "productCategories": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "example": "606ffef57749153028521f31"
+                        }
+                      }
+                    }
+                  }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product-sub-category/list": {
+        "get": {
+            "tags": [
+                "product"
+            ],
+            "operationId": "productsSubCategoryList",
+            "summary": "product sub categories list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "page",
+                    "in": "query",
+                    "description": "Page number for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "limit",
+                    "in": "query",
+                    "description": "Limit per page for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "sortBy",
+                    "in": "query",
+                    "description": "Sort field for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "search",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                },
+                {
+                    "name": "category",
+                    "in": "query",
+                    "description": "id of category",
+                    "type": "string"
+                },
+                {
+                    "name": "createdBy",
+                    "in": "query",
+                    "description": "filter by createdBy ID",
+                    "type": "string"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "docs": [
+                                        {
+                                            "_id": "6079308f2548ec1b48757056",
+                                            "category": {
+                                              "_id": "6077f6bd6edd3a2c3805f536",
+                                              "name": "Makanan"
+                                            },
+                                            "name": "Susu",
+                                            "description": "Deskripsi Susu",
+                                            "createdBy": {
+                                              "_id": "60753d13b5f0c1136c429082",
+                                              "name": "Kevin"
+                                            }
+                                        },
+                                        {
+                                            "_id": "607931a56b0ad91d54a0b1bb",
+                                            "category": {
+                                              "_id": "6077f6bd6edd3a2c3805f536",
+                                              "name": "Makanan"
+                                            },
+                                            "name": "Bayam",
+                                            "description": "Deskripsi Bayam",
+                                            "createdBy": {
+                                              "_id": "60753d13b5f0c1136c429082",
+                                              "name": "Kevin"
+                                            }
+                                        },
+                                        {
+                                            "_id": "6078fcec4707ab23687a3465",
+                                            "category": {
+                                              "_id": "6077e84bb8fc1f1ec801506b",
+                                              "name": "Mesin"
+                                            },
+                                            "name": "Low Horse Power",
+                                            "description": "High Horse Power",
+                                            "createdBy": {
+                                              "_id": "60753d13b5f0c1136c429082",
+                                              "name": "Kevin"
+                                            }
+                                        }
+                                    ],
+                                    "totalDocs": 1,
+                                    "limit": 10,
+                                    "totalPages": 1,
+                                    "page": 1,
+                                    "pagingCounter": 1,
+                                    "hasPrevPage": false,
+                                    "hasNextPage": true,
+                                    "prevPage": null,
+                                    "nextPage": 1
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product-sub-category/all": {
+        "get": {
+            "tags": [
+                "product"
+            ],
+            "operationId": "allProductSubCategory",
+            "summary": "all product sub categories",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "search",
+                    "in": "query",
+                    "description": "search by",
+                    "type": "string"
+                },
+                {
+                    "name": "category",
+                    "in": "query",
+                    "description": "id of category",
+                    "type": "string"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": [
+                                    {
+                                        "_id": "6078fcec4707ab23687a3465",
+                                        "category": {
+                                            "_id": "6077e84bb8fc1f1ec801506b",
+                                            "name": "Mesin"
+                                        },
+                                        "name": "Low Horse Power",
+                                        "description": "High Horse Power",
+                                        "createdBy": {
+                                            "_id": "60753d13b5f0c1136c429082",
+                                            "name": "Kevin"
+                                        }
+                                    },
+                                    {
+                                        "_id": "6078fd494707ab23687a3466",
+                                        "category": {
+                                            "_id": "6077e84bb8fc1f1ec801506b",
+                                            "name": "Mesin"
+                                        },
+                                        "name": "Low Horse Power",
+                                        "description": null,
+                                        "createdBy": {
+                                            "_id": "60753d13b5f0c1136c429082",
+                                            "name": "Kevin"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product-sub-category/{ProductSubCategoryId}": {
+        "get": {
+            "tags": [
+                "product"
+            ],
+            "operationId": "getProductSubCategoryById",
+            "summary": "Get product sub category by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "ProductSubCategoryId",
+                    "in": "path",
+                    "description": "product sub category id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "6078fcec4707ab23687a3465",
+                                    "category": {
+                                        "_id": "6077e84bb8fc1f1ec801506b",
+                                        "name": "Mesin"
+                                    },
+                                    "name": "Low Horse Power",
+                                    "description": "High Horse Power"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product-sub-category/create": {
+        "post": {
+            "tags": [
+                "product"
+            ],
+            "summary": "create product sub category",
+            "operationId": "createProductSubCategory",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for create product sub category",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "category" : {
+                                "type" : "string",
+                                "example" : "6077e84bb8fc1f1ec801506b"
+                            },
+                            "name" : {
+                                "type" : "string",
+                                "example" : "Low Horse Power"
+                            },
+                            "description" : {
+                                "type" : "string",
+                                "example" : "High Horse Power"
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "6054401e89b5cc2d22344757"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product-sub-category/edit/{ProductSubCategoryId}": {
+        "post": {
+            "tags": [
+                "product"
+            ],
+            "summary": "edit product sub category",
+            "operationId": "editProductSubCategory",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "ProductSubCategoryId",
+                    "in": "path",
+                    "description": "product sub category id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                },
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for edit product sub category",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "category" : {
+                                "type" : "string",
+                                "example" : "6077f6bd6edd3a2c3805f536"
+                            },
+                            "name" : {
+                                "type" : "string",
+                                "example" : "Susu"
+                            },
+                            "description" : {
+                                "type" : "string",
+                                "example" : "Deskripsi Susu"
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "6054401e89b5cc2d22344757"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product-sub-category/delete/{ProductSubCategoryId}": {
+        "post": {
+            "tags": [
+                "product"
+            ],
+            "operationId": "deleteProductSubCategoryById",
+            "summary": "delete product sub category by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "ProductSubCategoryId",
+                    "in": "path",
+                    "description": "product sub category id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product-sub-category/delete-many": {
+        "post": {
+            "tags": [
+                "product"
+            ],
+            "operationId": "deleteProductSubCategories",
+            "summary": "delete product sub categories",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                  "in": "body",
+                  "name": "body",
+                  "description": "Request body for delete multiple",
+                  "required": true,
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "productSubCategories": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "example": "6077f6bd6edd3a2c3805f536"
+                        }
+                      }
+                    }
+                  }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product/list": {
+        "get": {
+            "tags": [
+                "product"
+            ],
+            "operationId": "productsList",
+            "summary": "products list",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "page",
+                    "in": "query",
+                    "description": "Page number for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "limit",
+                    "in": "query",
+                    "description": "Limit per page for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "sortBy",
+                    "in": "query",
+                    "description": "Sort field for search query",
+                    "type": "string"
+                },
+                {
+                    "name": "search",
+                    "in": "query",
+                    "description": "search by name",
+                    "type": "string"
+                },
+                {
+                    "name": "subCategory",
+                    "in": "query",
+                    "description": "id of subCategory",
+                    "type": "string"
+                },
+                {
+                    "name": "owner",
+                    "in": "query",
+                    "description": "filter by owner ID",
+                    "type": "string"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "docs": [
+                                        {
+                                            "_id": "608905382dfd9045e4d70d03",
+                                            "stock": 1000,
+                                            "name": "Mesin Bubut",
+                                            "price": 10000000,
+                                            "category": {
+                                              "_id": "6077e84bb8fc1f1ec801506b",
+                                              "name": "Mesin"
+                                            },
+                                            "subCategory": {
+                                              "_id": "6078fcec4707ab23687a3465",
+                                              "name": "Low Horse Power"
+                                            },
+                                            "code": "MB001",
+                                            "description": "Deskripsi Mesin Bubut",
+                                            "createdDate": "2021-04-28T06:48:24.261Z",
+                                            "owner": {
+                                              "_id": "60753d13b5f0c1136c429082",
+                                              "name": "Eko Setyo Yuliatno"
+                                            }
+                                        },
+                                        {
+                                            "_id": "607d2febcfe2952820d541e3",
+                                            "stock": 1000,
+                                            "name": "Mesin 100",
+                                            "price": 5000000,
+                                            "category": {
+                                              "_id": "6077e84bb8fc1f1ec801506b",
+                                              "name": "Mesin"
+                                            },
+                                            "subCategory": {
+                                              "_id": "6078fcec4707ab23687a3465",
+                                              "name": "Low Horse Power"
+                                            },
+                                            "code": "M100",
+                                            "description": "Deskripsi Mesin 100",
+                                            "createdDate": "2021-04-19T07:23:23.621Z",
+                                            "owner": {
+                                              "_id": "60753d13b5f0c1136c429082",
+                                              "name": "Eko Setyo Yuliatno"
+                                            }
+                                        }
+                                    ],
+                                    "totalDocs": 1,
+                                    "limit": 10,
+                                    "totalPages": 1,
+                                    "page": 1,
+                                    "pagingCounter": 1,
+                                    "hasPrevPage": false,
+                                    "hasNextPage": true,
+                                    "prevPage": null,
+                                    "nextPage": 1
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product/all": {
+        "get": {
+            "tags": [
+                "product"
+            ],
+            "operationId": "allProduct",
+            "summary": "all products",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "opportunity",
+                    "in": "query",
+                    "description": "id of opportunity",
+                    "type": "string"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": [
+                                    {
+                                        "_id": "607d2febcfe2952820d541e3",
+                                        "stock": 1000,
+                                        "price": 5000000,
+                                        "category": {
+                                          "_id": "6077e84bb8fc1f1ec801506b",
+                                          "name": "Mesin"
+                                        },
+                                        "subCategory": {
+                                          "_id": "6078fcec4707ab23687a3465",
+                                          "name": "Low Horse Power"
+                                        },
+                                        "name": "Mesin 100",
+                                        "code": "M100",
+                                        "description": "Deskripsi Mesin 100",
+                                        "owner": {
+                                          "_id": "60753d13b5f0c1136c429082",
+                                          "name": "Eko Setyo Yuliatno"
+                                        },
+                                        "createdDate": "2021-04-19T07:23:23.621Z"
+                                    },
+                                    {
+                                        "_id": "608905382dfd9045e4d70d03",
+                                        "stock": 1000,
+                                        "price": 10000000,
+                                        "category": {
+                                          "_id": "6077e84bb8fc1f1ec801506b",
+                                          "name": "Mesin"
+                                        },
+                                        "subCategory": {
+                                          "_id": "6078fcec4707ab23687a3465",
+                                          "name": "Low Horse Power"
+                                        },
+                                        "name": "Mesin Bubut",
+                                        "code": "MB001",
+                                        "description": "Deskripsi Mesin Bubut",
+                                        "owner": {
+                                          "_id": "60753d13b5f0c1136c429082",
+                                          "name": "Eko Setyo Yuliatno"
+                                        },
+                                        "createdDate": "2021-04-28T06:48:24.261Z"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product/{productId}": {
+        "get": {
+            "tags": [
+                "product"
+            ],
+            "operationId": "getProductById",
+            "summary": "Get product by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "productId",
+                    "in": "path",
+                    "description": "product id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "608905382dfd9045e4d70d03",
+                                    "stock": 1000,
+                                    "price": 10000000,
+                                    "category": {
+                                        "_id": "6077e84bb8fc1f1ec801506b",
+                                        "name": "Mesin"
+                                    },
+                                    "subCategory": {
+                                        "_id": "6078fcec4707ab23687a3465",
+                                        "name": "Low Horse Power"
+                                    },
+                                    "name": "Mesin Bubut",
+                                    "code": "MB001",
+                                    "description": "Deskripsi Mesin Bubut",
+                                    "owner": {
+                                        "_id": "60753d13b5f0c1136c429082",
+                                        "name": "Eko Setyo Yuliatno"
+                                    },
+                                    "createdDate": "2021-04-28T06:48:24.261Z",
+                                    "updatedDate": "2021-04-28T07:18:09.967Z"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product/create": {
+        "post": {
+            "tags": [
+                "product"
+            ],
+            "summary": "create product",
+            "operationId": "createProduct",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for create product",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "category" : {
+                                "type" : "string",
+                                "example" : "6077e84bb8fc1f1ec801506b"
+                            },
+                            "subCategory" : {
+                                "type" : "string",
+                                "example" : "6078fcec4707ab23687a3465"
+                            },
+                            "name" : {
+                                "type" : "string",
+                                "example" : "Mesin Bubut"
+                            },
+                            "code" : {
+                                "type" : "string",
+                                "example" : "MB001"
+                            },
+                            "description" : {
+                                "type" : "string",
+                                "example" : "Deskripsi Mesin Bubut"
+                            },
+                            "stock" : {
+                                "type" : "number",
+                                "example" : 1000
+                            },
+                            "price" : {
+                                "type" : "number",
+                                "example" : 10000000
+                            },
+                            "owner" : {
+                                "type" : "string",
+                                "example" : "60753d13b5f0c1136c429082"
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "6054401e89b5cc2d22344757"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product/edit/{productId}": {
+        "post": {
+            "tags": [
+                "product"
+            ],
+            "summary": "edit product",
+            "operationId": "editProduct",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "productId",
+                    "in": "path",
+                    "description": "product id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                },
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for edit product",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "category" : {
+                                "type" : "string",
+                                "example" : "6077e84bb8fc1f1ec801506b"
+                            },
+                            "subCategory" : {
+                                "type" : "string",
+                                "example" : "6078fcec4707ab23687a3465"
+                            },
+                            "name" : {
+                                "type" : "string",
+                                "example" : "Mesin Bubut"
+                            },
+                            "code" : {
+                                "type" : "string",
+                                "example" : "MB001"
+                            },
+                            "description" : {
+                                "type" : "string",
+                                "example" : "Deskripsi Mesin Bubut"
+                            },
+                            "stock" : {
+                                "type" : "number",
+                                "example" : 1000
+                            },
+                            "price" : {
+                                "type" : "number",
+                                "example" : 10000000
+                            },
+                            "owner" : {
+                                "type" : "string",
+                                "example" : "60753d13b5f0c1136c429082"
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            },
+                            "response": {
+                                "example": {
+                                    "_id": "6054401e89b5cc2d22344757"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product/delete/{productId}": {
+        "post": {
+            "tags": [
+                "product"
+            ],
+            "operationId": "deleteProductById",
+            "summary": "delete product by id",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "name": "productId",
+                    "in": "path",
+                    "description": "product id",
+                    "type": "string",
+                    "default": "600741d79eb2530e9611a51f"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product/delete-many": {
+        "post": {
+            "tags": [
+                "product"
+            ],
+            "operationId": "deleteProduct",
+            "summary": "delete product",
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                  "in": "body",
+                  "name": "body",
+                  "description": "Request body for delete multiple product",
+                  "required": true,
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "products": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "example": "6077f6bd6edd3a2c3805f536"
+                        }
+                      }
+                    }
+                  }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    },
+    "/v0/product/change-owner": {
+        "post": {
+            "tags": [
+                "product"
+            ],
+            "summary": "change owner product",
+            "operationId": "changeOwnerProduct",
+            "consumes": [
+                "application/json"
+            ],
+            "produces": [
+                "application/json"
+            ],
+            "parameters": [
+                {
+                    "in": "body",
+                    "name": "body",
+                    "description": "Request body for change owner",
+                    "required": true,
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "owner": {
+                                "type": "string",
+                                "example": "5f7befe1a4b9e72fc6541ca0"
+                            },
+                            "products": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "example": "5f7befe1a4b9e72fc6541ca0"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "Successful operation",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "example": "ok"
+                            },
+                            "code": {
+                                "example": "200"
+                            }
+                        }
+                    }
+                }
+            },
+            "security": [
+                {
+                    "authtoken": []
+                }
+            ]
+        }
+    }
+}
